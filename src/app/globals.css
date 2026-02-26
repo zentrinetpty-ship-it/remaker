@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --background: 222 47% 7%;
+  --foreground: 210 40% 96%;
+  --card: 222 47% 9%;
+  --card-foreground: 210 40% 96%;
+  --popover: 222 47% 9%;
+  --popover-foreground: 210 40% 96%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 222 30% 14%;
+  --secondary-foreground: 210 40% 96%;
+  --muted: 222 30% 14%;
+  --muted-foreground: 215 16% 55%;
+  --accent: 222 30% 14%;
+  --accent-foreground: 210 40% 96%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 222 30% 14%;
+  --input: 222 30% 14%;
+  --ring: 221 83% 53%;
+  --radius: 0.75rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #070d1a;
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Editor dark tokens ── */
+.editor-bg       { background: #0f1117; }
+.editor-panel    { background: #1a1d27; }
+.editor-surface  { background: #252836; }
+.editor-border   { border-color: #252836; }
+.editor-text     { color: #c4c9d9; }
+.editor-muted    { color: #5a6178; }
+
+/* ── Glass cards (dark) ── */
+.glass-card {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Gradient text ── */
+.gradient-text {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Button glow ── */
+.btn-glow {
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.35), 0 1px 6px rgba(59, 130, 246, 0.2);
+  transition: box-shadow 0.2s ease;
+}
+
+.btn-glow:hover {
+  box-shadow: 0 6px 28px rgba(59, 130, 246, 0.5), 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+/* ── Scrollbar ── */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 4px;
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: #1a1d27;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #363a50;
+  border-radius: 9999px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #4a5070;
+}
+
+/* ── Card hover ── */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ── Focus rings for inputs ── */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
