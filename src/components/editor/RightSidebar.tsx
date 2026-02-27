@@ -13,10 +13,10 @@ function SliderInput({ label, value, color }: { label: string; value: number; co
     return (
         <div className="space-y-1.5">
             <div className="flex justify-between text-[10px]">
-                <span className="font-medium text-slate-600">{label}</span>
+                <span className="font-medium text-slate-400">{label}</span>
                 <span className="font-mono font-semibold text-slate-500">{val}%</span>
             </div>
-            <div className="relative h-1.5 rounded-full cursor-pointer bg-slate-200"
+            <div className="relative h-1.5 rounded-full cursor-pointer bg-white/10"
                 onClick={(e) => {
                     const rect = e.currentTarget.getBoundingClientRect();
                     setVal(Math.round(((e.clientX - rect.left) / rect.width) * 100));
@@ -51,13 +51,13 @@ export default function RightSidebar() {
     const toggle = (section: string) => setActiveSection(activeSection === section ? null : section);
 
     return (
-        <div className="flex flex-col h-full w-60 flex-shrink-0 overflow-y-auto scrollbar-thin border border-slate-200 rounded-xl bg-white shadow-sm">
+        <div className="flex flex-col h-full w-60 flex-shrink-0 overflow-y-auto scrollbar-thin border-l border-white/5 bg-[#18181B] shadow-sm">
 
             {/* Transitions */}
-            <div className="border-b border-slate-200 bg-slate-50/50">
+            <div className="border-b border-white/5 bg-white/[0.02]">
                 <button
                     onClick={() => toggle('transitions')}
-                    className="w-full flex items-center justify-between px-3 py-2.5 text-xs font-semibold transition-colors hover:bg-slate-100 text-slate-700"
+                    className="w-full flex items-center justify-between px-3 py-2.5 text-xs font-semibold transition-colors hover:bg-white/5 text-slate-200"
                 >
                     <div className="flex items-center gap-2">
                         <Sliders className="w-3.5 h-3.5" style={{ color: primaryColor }} /> Transitions
@@ -82,9 +82,9 @@ export default function RightSidebar() {
                                         borderColor: `${primaryColor}60`,
                                         color: primaryColor,
                                     } : {
-                                        backgroundColor: '#f8fafc',
-                                        borderColor: '#e2e8f0',
-                                        color: '#64748b',
+                                        backgroundColor: 'rgba(255,255,255,0.05)',
+                                        borderColor: 'rgba(255,255,255,0.1)',
+                                        color: '#94a3b8',
                                     }}
                                 >
                                     {t}
@@ -100,10 +100,10 @@ export default function RightSidebar() {
             </div>
 
             {/* Emotion Tags */}
-            <div className="border-b border-slate-200 bg-slate-50/50">
+            <div className="border-b border-white/5 bg-white/[0.02]">
                 <button
                     onClick={() => toggle('emotions')}
-                    className="w-full flex items-center justify-between px-3 py-2.5 text-xs font-semibold transition-colors hover:bg-slate-100 text-slate-700"
+                    className="w-full flex items-center justify-between px-3 py-2.5 text-xs font-semibold transition-colors hover:bg-white/5 text-slate-200"
                 >
                     <div className="flex items-center gap-2">
                         <Smile className="w-3.5 h-3.5 text-pink-500" /> Emotion Tags
@@ -124,26 +124,26 @@ export default function RightSidebar() {
                                     onClick={() => setSelectedEmotion(e)}
                                     className="px-2 py-1 rounded-full text-[11px] border transition-colors font-medium"
                                     style={selectedEmotion === e
-                                        ? { background: 'rgba(244,63,94,0.1)', borderColor: 'rgba(244,63,94,0.3)', color: '#e11d48' }
-                                        : { background: '#f8fafc', borderColor: '#e2e8f0', color: '#64748b' }
+                                        ? { background: 'rgba(244,63,94,0.15)', borderColor: 'rgba(244,63,94,0.4)', color: '#fb7185' }
+                                        : { background: 'rgba(255,255,255,0.05)', borderColor: 'rgba(255,255,255,0.1)', color: '#94a3b8' }
                                     }
                                 >
                                     {e}
                                 </button>
                             ))}
                         </div>
-                        <div className="p-2 rounded-xl border bg-slate-50 border-slate-200">
-                            <p className="text-[10px] text-slate-500">Active: <span className="text-pink-500 font-semibold">{selectedEmotion}</span></p>
+                        <div className="p-2 rounded-xl border bg-white/5 border-white/10">
+                            <p className="text-[10px] text-slate-400">Active: <span className="text-pink-400 font-semibold">{selectedEmotion}</span></p>
                         </div>
                     </motion.div>
                 )}
             </div>
 
             {/* Audio Mixer */}
-            <div className="bg-slate-50/50">
+            <div className="bg-white/[0.02]">
                 <button
                     onClick={() => toggle('audio')}
-                    className="w-full flex items-center justify-between px-3 py-2.5 text-xs font-semibold transition-colors hover:bg-slate-100 text-slate-700"
+                    className="w-full flex items-center justify-between px-3 py-2.5 text-xs font-semibold transition-colors hover:bg-white/5 text-slate-200"
                 >
                     <div className="flex items-center gap-2">
                         <Music2 className="w-3.5 h-3.5 text-emerald-500" /> Audio Mixer
@@ -158,19 +158,19 @@ export default function RightSidebar() {
                     >
                         <div>
                             <div className="flex justify-between mb-1">
-                                <span className="text-[10px] font-medium text-slate-600">Voice</span>
-                                <span className="text-[10px] font-mono font-semibold text-emerald-600">-3.2 dB</span>
+                                <span className="text-[10px] font-medium text-slate-400">Voice</span>
+                                <span className="text-[10px] font-mono font-semibold text-emerald-500">-3.2 dB</span>
                             </div>
-                            <div className="flex items-end gap-0.5 h-10 rounded-xl p-1.5 bg-slate-200">
+                            <div className="flex items-end gap-0.5 h-10 rounded-xl p-1.5 bg-black/40">
                                 {voiceBars.map((h, i) => <AudioBar key={i} height={h} color="#10b981" />)}
                             </div>
                         </div>
                         <div>
                             <div className="flex justify-between mb-1">
-                                <span className="text-[10px] font-medium text-slate-600">BGM</span>
-                                <span className="text-[10px] font-mono font-semibold text-blue-600">-18.5 dB</span>
+                                <span className="text-[10px] font-medium text-slate-400">BGM</span>
+                                <span className="text-[10px] font-mono font-semibold text-blue-500">-18.5 dB</span>
                             </div>
-                            <div className="flex items-end gap-0.5 h-10 rounded-xl p-1.5 bg-slate-200">
+                            <div className="flex items-end gap-0.5 h-10 rounded-xl p-1.5 bg-black/40">
                                 {bgmBars.map((h, i) => <AudioBar key={i} height={h} color="#3b82f6" />)}
                             </div>
                         </div>

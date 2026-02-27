@@ -19,8 +19,8 @@ export default function TopNavigation() {
     const [fontOpen, setFontOpen] = useState(false);
     const [exportModalOpen, setExportModalOpen] = useState(false);
     const [exportProgress, setExportProgress] = useState(0);
-    const [exportStage, setExportStage] = useState<'idle' | 'rendering' | 'done'>('idle');
-    const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+    const [exportStage, setExportStage] = useState<'idle' | 'saving' | 'rendering' | 'done'>('idle');
+    const [downloadUrls, setDownloadUrls] = useState<string[]>([]);
     const [saved, setSaved] = useState(false);
     const [saving, setSaving] = useState(false);
 
@@ -66,34 +66,79 @@ export default function TopNavigation() {
     };
 
     const handleExport = async () => {
-        setExportModalOpen(true);
-        setExportStage('rendering');
-        setExportProgress(0);
-        setDownloadUrl(null);
+        if (!user || !project) {
+            alert('Please log in to export your project');
+            return;
+        }
 
-        let progress = 0;
-        const interval = setInterval(() => {
-            progress += Math.random() * 8;
-            setExportProgress(Math.min(progress, 90));
-        }, 800);
+        setExportModalOpen(true);
+        setExportStage('saving');
+        setExportProgress(0);
+        setDownloadUrls([]);
 
         try {
-            const res = await fetch('/api/render', {
+            // Step 1: Save the project first
+            setExportProgress(20);
+            const projectData = {
+                title: title,
+                project: {
+                    ...project,
+                    duration: videoDuration,
+                    videoTone,
+                    videoCategory,
+                    slideCount,
+                    assetType,
+                    videoProvider
+                },
+                userId: user.email
+            };
+
+            const saveResponse = await fetch('/api/projects', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ projectTitle: title, project })
+                body: JSON.stringify(projectData)
             });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error);
+
+            const saveData = await saveResponse.json();
+            if (!saveResponse.ok) throw new Error(saveData.error);
+
+            setExportProgress(40);
+            setExportStage('rendering');
+
+            // Step 2: Render the video using the saved project data
+            let progress = 40;
+            const interval = setInterval(() => {
+                progress += Math.random() * 8;
+                setExportProgress(Math.min(progress, 90));
+            }, 800);
+
+            const renderResponse = await fetch('/api/render', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    projectTitle: title,
+                    project: saveData.project // Use saved project data
+                })
+            });
+
+            const renderData = await renderResponse.json();
+            if (!renderResponse.ok) throw new Error(renderData.error);
+
             clearInterval(interval);
             setExportProgress(100);
-            setDownloadUrl(data.downloadUrl);
+            setDownloadUrls(renderData.downloadUrls || []);
             setExportStage('done');
-        } catch (e) {
-            console.error(e);
-            clearInterval(interval);
-            alert('Error rendering video.');
+
+            // Also update the current project with saved data
+            if (saveData.project) {
+                // Update local state with saved project if needed
+                console.log('Project saved and rendered successfully');
+            }
+
+        } catch (error) {
+            console.error('Export failed:', error);
             setExportModalOpen(false);
+            alert('Failed to export video: ' + (error instanceof Error ? error.message : 'Unknown error'));
         }
     };
 
@@ -204,8 +249,8 @@ export default function TopNavigation() {
                     style={saved
                         ? { background: 'rgba(16,185,129,0.12)', borderColor: 'rgba(16,185,129,0.3)', color: '#059669' }
                         : saving
-                        ? { background: 'rgba(59,130,246,0.12)', borderColor: 'rgba(59,130,246,0.3)', color: '#2563eb' }
-                        : { background: 'white', borderColor: '#e2e8f0', color: '#475569' }
+                            ? { background: 'rgba(59,130,246,0.12)', borderColor: 'rgba(59,130,246,0.3)', color: '#2563eb' }
+                            : { background: 'white', borderColor: '#e2e8f0', color: '#475569' }
                     }
                 >
                     {saving ? (
@@ -291,20 +336,24 @@ export default function TopNavigation() {
                                             </button>
                                             <button
                                                 onClick={() => {
-                                                    if (!downloadUrl) return;
-                                                    const a = document.createElement('a');
-                                                    a.style.display = 'none';
-                                                    a.href = downloadUrl;
-                                                    a.setAttribute('download', title ? `${title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.mp4` : 'ExplainaPro-Output.mp4');
-                                                    document.body.appendChild(a);
-                                                    a.click();
-                                                    setTimeout(() => document.body.removeChild(a), 100);
+                                                    if (!downloadUrls.length) return;
+                                                    downloadUrls.forEach((url, i) => {
+                                                        setTimeout(() => {
+                                                            const a = document.createElement('a');
+                                                            a.style.display = 'none';
+                                                            a.href = url;
+                                                            a.setAttribute('download', title ? `${title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}-clip${i + 1}.mp4` : `ExplainaPro-Output-clip${i + 1}.mp4`);
+                                                            document.body.appendChild(a);
+                                                            a.click();
+                                                            setTimeout(() => document.body.removeChild(a), 100);
+                                                        }, i * 300); // Stagger downloads slightly
+                                                    });
                                                     setExportModalOpen(false);
                                                 }}
                                                 className="py-2.5 text-white font-medium text-xs rounded-xl shadow-md transition-all hover:brightness-110"
                                                 style={{ background: `linear-gradient(135deg, ${primaryColor}, #8b5cf6)` }}
                                             >
-                                                Download MP4
+                                                Download Clips ({downloadUrls.length})
                                             </button>
                                         </div>
                                     </div>

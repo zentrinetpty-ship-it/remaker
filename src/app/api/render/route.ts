@@ -19,14 +19,12 @@ export async function POST(req: Request) {
 
         // Format a safe file name based on title and project ID
         const safeTitle = (projectTitle || 'ExplainaPro-Video').replace(/[^a-z0-9]/gi, '_').toLowerCase();
-        const fileName = `${safeTitle}-${Date.now()}.mp4`;
 
         // Output directory (public folder so Next.js can serve it immediately)
         const outputDir = path.join(process.cwd(), 'public', 'renders');
         if (!fs.existsSync(outputDir)) {
             fs.mkdirSync(outputDir, { recursive: true });
         }
-        const outputPath = path.join(outputDir, fileName);
 
         // 1. Bundle the Remotion project
         console.log("Bundling Remotion project...");
@@ -36,45 +34,55 @@ export async function POST(req: Request) {
             // Webpack config overrides could go here if needed
         });
 
-        // 2. Select Composition
-        console.log("Selecting composition MainVideo...");
-        const composition = await selectComposition({
-            serveUrl: bundled,
-            id: 'MainVideo',
-            inputProps: {
-                slides: project?.slides || [],
-                primaryColor: project?.primaryColor || '#7c3aed',
-                selectedFont: project?.selectedFont || 'Inter',
-                captionMode: 'sentence', // Fallbacks
-                captionStyleId: 'default',
-            },
-        });
+        const downloadUrls: string[] = [];
 
-        // 3. Render Media
-        console.log(`Rendering ${durationInFrames} frames at ${fps} fps...`);
-        await renderMedia({
-            composition,
-            serveUrl: bundled,
-            codec: 'h264',
-            outputLocation: outputPath,
-            inputProps: {
-                slides: project?.slides || [],
-                primaryColor: project?.primaryColor || '#7c3aed',
-                selectedFont: project?.selectedFont || 'Inter',
-                captionMode: 'sentence',
-                captionStyleId: 'default',
-            },
-            onProgress: ({ progress }) => {
-                console.log(`Rendering progress: ${Math.round(progress * 100)}%`);
-            }
-        });
+        // 2 & 3. Select Composition and Render Media for EACH slide
+        const slides = project?.slides || [];
+        for (let i = 0; i < slides.length; i++) {
+            const slide = slides[i];
+            console.log(`Selecting composition MainVideo for slide ${i + 1}/${slides.length}...`);
+            const composition = await selectComposition({
+                serveUrl: bundled,
+                id: 'MainVideo',
+                inputProps: {
+                    slides: [slide], // Render only this slide
+                    primaryColor: project?.primaryColor || '#7c3aed',
+                    selectedFont: project?.selectedFont || 'Inter',
+                    captionMode: 'sentence', // Fallbacks
+                    captionStyleId: 'default',
+                },
+            });
 
-        console.log("Render complete! Saved to:", outputPath);
+            const durationInFrames = Math.max(150, Math.floor((slide.duration || 6) * 30));
+            const fileName = `${safeTitle}-clip${i + 1}-${Date.now()}.mp4`;
+            const outputPath = path.join(outputDir, fileName);
 
-        // Return a public URL that the frontend can download
+            console.log(`Rendering ${durationInFrames} frames at 30 fps for clip ${i + 1}...`);
+            await renderMedia({
+                composition,
+                serveUrl: bundled,
+                codec: 'h264',
+                outputLocation: outputPath,
+                inputProps: {
+                    slides: [slide],
+                    primaryColor: project?.primaryColor || '#7c3aed',
+                    selectedFont: project?.selectedFont || 'Inter',
+                    captionMode: 'sentence',
+                    captionStyleId: 'default',
+                },
+                onProgress: ({ progress }) => {
+                    console.log(`Rendering clip ${i + 1} progress: ${Math.round(progress * 100)}%`);
+                }
+            });
+
+            console.log(`Clip ${i + 1} render complete! Saved to:`, outputPath);
+            downloadUrls.push(`/renders/${fileName}`);
+        }
+
+        // Return public URLs that the frontend can download
         return NextResponse.json({
             success: true,
-            downloadUrl: `/renders/${fileName}`,
+            downloadUrls: downloadUrls,
             message: 'Video rendering completed successfully.'
         });
 

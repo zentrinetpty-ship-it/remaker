@@ -94,28 +94,28 @@ export default function BottomPanel() {
 
     return (
         <div
-            className="h-44 flex flex-col flex-shrink-0 relative border shadow-sm rounded-xl overflow-hidden bg-white border-slate-200"
+            className="h-44 flex flex-col flex-shrink-0 relative border shadow-sm rounded-xl overflow-hidden bg-[#18181B] border-white/5"
             onClick={() => setContextMenu(null)}
         >
             {/* Panel Header */}
-            <div className="flex items-center justify-between px-3 py-1.5 border-b border-slate-200 flex-shrink-0 bg-slate-50/50">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Timeline</span>
-                <button className="flex items-center gap-1 text-[10px] font-medium transition-colors text-slate-500 hover:text-slate-800">
+            <div className="flex items-center justify-between px-3 py-1.5 border-b border-white/5 flex-shrink-0 bg-[#141417]">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Timeline</span>
+                <button className="flex items-center gap-1 text-[10px] font-medium transition-colors text-slate-400 hover:text-slate-200">
                     <Plus className="w-3 h-3" /> Add Track
                 </button>
             </div>
 
             <div className="flex flex-1 overflow-hidden">
                 {/* Track Labels */}
-                <div className="w-[120px] flex-shrink-0 border-r border-slate-200 flex flex-col bg-slate-50/50">
+                <div className="w-[120px] flex-shrink-0 border-r border-white/5 flex flex-col bg-[#141417]">
                     {[
                         { icon: Film, label: 'Video', color: '#7c3aed' },
                         { icon: Music, label: 'Audio', color: '#059669' },
                         { icon: AlignLeft, label: 'Subtitles', color: '#d97706' },
                     ].map(({ icon: Icon, label, color }) => (
-                        <div key={label} className="flex items-center gap-2 px-2.5 border-b border-slate-200 flex-1 hover:bg-slate-100 transition-colors cursor-pointer">
+                        <div key={label} className="flex items-center gap-2 px-2.5 border-b border-white/5 flex-1 hover:bg-white/5 transition-colors cursor-pointer">
                             <Icon className="w-3 h-3 flex-shrink-0" style={{ color }} />
-                            <span className="text-[10px] text-slate-600 font-medium">{label}</span>
+                            <span className="text-[10px] text-slate-300 font-medium">{label}</span>
                         </div>
                     ))}
                 </div>
@@ -124,18 +124,18 @@ export default function BottomPanel() {
                 <div ref={scrollRef} className="flex-1 overflow-x-auto overflow-y-hidden scrollbar-thin relative">
                     <div style={{ width: TIMELINE_W, minWidth: '100%' }} className="relative">
                         {/* Ruler */}
-                        <div className="h-5 border-b border-slate-200 flex items-end relative flex-shrink-0 bg-slate-50/50">
+                        <div className="h-5 border-b border-white/5 flex items-end relative flex-shrink-0 bg-[#141417]">
                             {ticks.map((t) => (
                                 <div key={t} className="absolute bottom-0 flex flex-col items-center" style={{ left: t * PX_PER_SEC }}>
-                                    <span className="text-[9px] mb-[1px] text-slate-400 font-medium">{t}s</span>
-                                    <div className="w-px h-1.5 bg-slate-300" />
+                                    <span className="text-[9px] mb-[1px] text-slate-500 font-medium">{t}s</span>
+                                    <div className="w-px h-1.5 bg-white/10" />
                                 </div>
                             ))}
                         </div>
 
                         {/* Video Track */}
                         <div className="flex-1 flex flex-col min-h-0">
-                            <div className="flex-1 border-b border-slate-200 relative bg-transparent min-h-[2.5rem]">
+                            <div className="flex-1 border-b border-white/5 relative bg-transparent min-h-[2.5rem]">
                                 {videoBlocks.map((block) => (
                                     <motion.div
                                         key={block.id}
@@ -158,7 +158,7 @@ export default function BottomPanel() {
                             </div>
 
                             {/* Audio Track */}
-                            <div className="flex-1 border-b border-slate-200 relative bg-transparent min-h-[2.5rem]">
+                            <div className="flex-1 border-b border-white/5 relative bg-transparent min-h-[2.5rem]">
                                 {audioBlocks.map((block) => (
                                     <div
                                         key={block.id}
@@ -222,18 +222,18 @@ export default function BottomPanel() {
                 <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="fixed z-50 rounded-lg shadow-xl overflow-hidden border border-slate-200 bg-white"
+                    className="fixed z-50 rounded-lg shadow-xl overflow-hidden border border-white/10 bg-[#1e1e24]"
                     style={{ top: contextMenu.y, left: contextMenu.x }}
                 >
                     <button
                         onClick={() => splitBlock(contextMenu.blockId)}
-                        className="flex items-center gap-2 px-4 py-2 text-xs font-medium w-full text-left transition-colors hover:bg-slate-50 text-slate-700"
+                        className="flex items-center gap-2 px-4 py-2 text-xs font-medium w-full text-left transition-colors hover:bg-white/5 text-slate-200"
                     >
                         <Scissors className="w-3.5 h-3.5" style={{ color: primaryColor }} /> Split Clip at Playhead
                     </button>
                     <button
                         onClick={() => setContextMenu(null)}
-                        className="flex items-center gap-2 px-4 py-2 text-xs w-full text-left transition-colors hover:bg-slate-50 text-slate-500"
+                        className="flex items-center gap-2 px-4 py-2 text-xs w-full text-left transition-colors hover:bg-white/5 text-slate-400"
                     >
                         Cancel
                     </button>

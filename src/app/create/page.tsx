@@ -510,7 +510,7 @@ function ReadyStep({ onOpenEditor, onBack, userId }: { onOpenEditor: (projectId:
             onOpenEditor('new');
             return;
         }
-        
+
         setSaving(true);
         try {
             // Save project to database
@@ -519,52 +519,18 @@ function ReadyStep({ onOpenEditor, onBack, userId }: { onOpenEditor: (projectId:
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     title: project.title,
-                    description: `${project.slides.length} slides`,
-                    category: project.style || 'explainer',
-                    user_id: userId,
-                    status: 'draft'
+                    project: project,
+                    userId: userId,
                 })
             });
             const projectData = await projectRes.json();
-            
+
             if (!projectData.success) {
                 throw new Error(projectData.error || 'Failed to save project');
             }
-            
+
             const projectId = projectData.project.id;
-            
-            // Save settings
-            await fetch(`/api/projects/${projectId}/settings`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    duration: project.duration || 30,
-                    tone: project.tone || 'professional',
-                    slide_count: project.slides.length,
-                    asset_type: 'image',
-                    video_provider: 'pexels',
-                    voice_id: project.voiceoverStyle || 'professional',
-                    music_style: project.musicMood || 'neutral'
-                })
-            });
-            
-            // Save slides
-            const slidesData = project.slides.map((slide, index) => ({
-                slide_order: index,
-                script: slide.narration || slide.title || '',
-                image_url: slide.assetType === 'image' ? slide.assetUrl : null,
-                video_url: slide.assetType === 'video' ? slide.assetUrl : null,
-                duration: slide.duration || 6,
-                voice_url: slide.voiceUrl || null,
-                visual_description: slide.imagePrompt || slide.videoPrompt || ''
-            }));
-            
-            await fetch(`/api/projects/${projectId}/slides`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(slidesData)
-            });
-            
+
             onOpenEditor(projectId);
         } catch (error) {
             console.error('Failed to save project:', error);
@@ -625,7 +591,7 @@ export default function CreatePage() {
         if (localStep === 0) router.push('/');
         else setLocalStep(localStep - 1);
     };
-    
+
     const openEditor = (projectId: string) => {
         router.push(`/editor/${projectId}`);
     };
@@ -690,7 +656,7 @@ export default function CreatePage() {
                         <ReadyStep
                             onOpenEditor={openEditor}
                             onBack={() => setLocalStep(2)}
-                            userId={user?.id || ''}
+                            userId={user?.email || ''}
                         />
                     )}
                 </motion.div>

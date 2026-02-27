@@ -122,21 +122,21 @@ function ScriptPanel() {
         return (
             <div className="p-3 space-y-2">
                 <div className="flex items-center justify-between mb-2">
-                    <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Script — {project.slides.length} Slides</p>
-                    <span className="text-[9px] text-violet-500">{project.title?.slice(0, 18)}{project.title?.length > 18 ? '…' : ''}</span>
+                    <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Script — {project.slides.length} Slides</p>
+                    <span className="text-[9px] text-violet-400">{project.title?.slice(0, 18)}{project.title?.length > 18 ? '…' : ''}</span>
                 </div>
                 {slides.map((seg) => (
-                    <motion.div key={seg.id} whileHover={{ x: 2 }} className="rounded-xl bg-white border border-slate-200 hover:border-violet-300 hover:shadow-sm cursor-pointer transition-all group overflow-hidden">
+                    <motion.div key={seg.id} whileHover={{ x: 2 }} className="rounded-xl bg-white/5 border border-white/5 hover:border-violet-400/50 hover:shadow-sm cursor-pointer transition-all group overflow-hidden">
                         {seg.assetUrl && (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={seg.assetUrl} alt={seg.title} className="w-full h-14 object-cover" />
                         )}
                         <div className="p-2">
                             <div className="flex items-center gap-1.5 mb-1">
-                                <span className="text-[10px] font-mono text-violet-600 bg-violet-100 px-1.5 py-0.5 rounded">{seg.time}</span>
-                                <span className="text-[10px] text-slate-700 font-medium truncate">{seg.title}</span>
+                                <span className="text-[10px] font-mono text-violet-300 bg-violet-500/20 px-1.5 py-0.5 rounded">{seg.time}</span>
+                                <span className="text-[10px] text-slate-200 font-medium truncate">{seg.title}</span>
                             </div>
-                            <p className="text-[11px] text-slate-500 leading-relaxed line-clamp-2">{seg.text}</p>
+                            <p className="text-[11px] text-slate-400 leading-relaxed line-clamp-2">{seg.text}</p>
                         </div>
                     </motion.div>
                 ))}
@@ -147,14 +147,14 @@ function ScriptPanel() {
     // Fallback: mock data
     return (
         <div className="p-3 space-y-2">
-            <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold mb-2">Script Segments</p>
+            <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold mb-2">Script Segments</p>
             {SCRIPT_SEGMENTS.map((seg) => (
-                <motion.div key={seg.id} whileHover={{ x: 2 }} className="p-2 rounded-lg bg-white border border-slate-200 hover:border-slate-300 hover:shadow-sm cursor-pointer transition-all group">
+                <motion.div key={seg.id} whileHover={{ x: 2 }} className="p-2 rounded-lg bg-white/5 border border-white/5 hover:border-white/20 hover:shadow-sm cursor-pointer transition-all group">
                     <div className="flex items-center gap-1.5 mb-1">
-                        <span className="text-[10px] font-mono text-violet-600 bg-violet-100 px-1.5 py-0.5 rounded">{seg.time}</span>
-                        <ChevronRight className="w-2.5 h-2.5 text-slate-300 group-hover:text-slate-500" />
+                        <span className="text-[10px] font-mono text-violet-300 bg-violet-500/20 px-1.5 py-0.5 rounded">{seg.time}</span>
+                        <ChevronRight className="w-2.5 h-2.5 text-slate-500 group-hover:text-slate-300" />
                     </div>
-                    <p className="text-[11px] text-slate-500 leading-relaxed line-clamp-2">{seg.text}</p>
+                    <p className="text-[11px] text-slate-400 leading-relaxed line-clamp-2">{seg.text}</p>
                 </motion.div>
             ))}
         </div>
@@ -250,26 +250,26 @@ function AssetsPanel() {
 
             {/* Active Scene Generation */}
             {activeSlide && (
-                <div className="bg-white border border-slate-200 rounded-xl overflow-hidden hover:border-violet-300 transition-colors shadow-sm flex-shrink-0">
-                    <div className="p-2.5 bg-violet-50/50 border-b border-slate-100 flex items-center justify-between">
+                <div className="bg-[#1e1e24] border border-white/5 rounded-xl overflow-hidden hover:border-violet-500/30 transition-colors shadow-sm flex-shrink-0">
+                    <div className="p-2.5 bg-violet-900/10 border-b border-white/5 flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
-                            <Wand2 className="w-3.5 h-3.5 text-violet-500" />
-                            <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide">Scene Media</p>
+                            <Wand2 className="w-3.5 h-3.5 text-violet-400" />
+                            <p className="text-[10px] font-semibold text-slate-200 uppercase tracking-wide">Scene Media</p>
                         </div>
-                        <span className="text-[10px] bg-white px-1.5 py-0.5 rounded text-violet-600 border border-violet-100 font-medium truncate max-w-[120px]">
+                        <span className="text-[10px] bg-white/5 px-1.5 py-0.5 rounded text-violet-300 border border-violet-500/20 font-medium truncate max-w-[120px]">
                             {activeSlide.title}
                         </span>
                     </div>
                     <div className="p-2.5 space-y-3">
                         <div className="space-y-1">
                             <div className="flex items-center justify-between mb-1">
-                                <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Image Prompt</p>
+                                <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Image Prompt</p>
                                 <select
                                     value={imageStyle}
                                     onChange={(e) => setImageStyle(e.target.value)}
-                                    className="bg-transparent text-[10px] text-violet-600 font-medium cursor-pointer outline-none hover:text-violet-700"
+                                    className="bg-transparent border-none text-[10px] text-violet-400 font-medium cursor-pointer outline-none hover:text-violet-300"
                                 >
-                                    {IMAGE_STYLES.map(s => <option key={s} value={s}>{s}</option>)}
+                                    {IMAGE_STYLES.map(s => <option key={s} value={s} className="bg-[#18181B]">{s}</option>)}
                                 </select>
                             </div>
                             <textarea
@@ -277,18 +277,18 @@ function AssetsPanel() {
                                 onChange={(e) => updateSlide(activeSlide.id, { imagePrompt: e.target.value })}
                                 rows={2}
                                 placeholder="Describe the background image..."
-                                className="w-full bg-slate-50 text-[10px] text-slate-700 p-2 rounded-lg border border-slate-200 focus:bg-white focus:border-violet-400 focus:ring-1 focus:ring-violet-400 outline-none resize-none transition-colors"
+                                className="w-full bg-black/20 text-[10px] text-slate-200 p-2 rounded-lg border border-white/10 focus:bg-black/40 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 outline-none resize-none transition-colors placeholder:text-slate-500"
                             />
                         </div>
 
                         <div className="space-y-1">
-                            <p className="text-[10px] font-semibold text-slate-500 mb-1 uppercase tracking-wider">Video Prompt</p>
+                            <p className="text-[10px] font-semibold text-slate-400 mb-1 uppercase tracking-wider">Video Prompt</p>
                             <textarea
                                 value={activeSlide.videoPrompt}
                                 onChange={(e) => updateSlide(activeSlide.id, { videoPrompt: e.target.value })}
                                 rows={2}
                                 placeholder="Describe the video action..."
-                                className="w-full bg-slate-50 text-[10px] text-slate-700 p-2 rounded-lg border border-slate-200 focus:bg-white focus:border-violet-400 focus:ring-1 focus:ring-violet-400 outline-none resize-none transition-colors"
+                                className="w-full bg-black/20 text-[10px] text-slate-200 p-2 rounded-lg border border-white/10 focus:bg-black/40 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 outline-none resize-none transition-colors placeholder:text-slate-500"
                             />
                         </div>
 
@@ -296,10 +296,10 @@ function AssetsPanel() {
                             <button
                                 onClick={() => handleGenerate(activeSlide.id, 'image', activeSlide.imagePrompt || '')}
                                 disabled={generating !== null || !activeSlide.imagePrompt?.trim()}
-                                className="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 border-violet-200 disabled:opacity-50 transition-colors shadow-sm"
+                                className="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 disabled:opacity-50 transition-colors shadow-sm"
                             >
-                                {generating?.id === activeSlide.id && generating.type === 'image' ? <Loader2 className="w-3.5 h-3.5 animate-spin text-violet-500" /> : <Image className="w-3.5 h-3.5 text-slate-600" />}
-                                <span className="text-[10px] font-medium text-slate-700">Gen Image</span>
+                                {generating?.id === activeSlide.id && generating.type === 'image' ? <Loader2 className="w-3.5 h-3.5 animate-spin text-violet-400" /> : <Image className="w-3.5 h-3.5 text-slate-400" />}
+                                <span className="text-[10px] font-medium text-slate-200">Gen Image</span>
                             </button>
                             <button
                                 onClick={() => handleGenerate(activeSlide.id, 'video', activeSlide.videoPrompt || '')}
@@ -316,48 +316,48 @@ function AssetsPanel() {
             )}
 
             <div className="relative flex-shrink-0">
-                <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-400" />
+                <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-500" />
                 <input
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     onKeyDown={e => e.key === 'Enter' && performSearch(search)}
                     placeholder="Search Pixabay..."
-                    className="w-full bg-white border border-slate-200 rounded-lg pl-7 pr-3 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-300 shadow-sm"
+                    className="w-full bg-[#1e1e24] border border-white/10 rounded-lg pl-7 pr-3 py-1.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 shadow-sm"
                 />
             </div>
 
             {/* Filter pills */}
             <div className="flex gap-1 flex-shrink-0">
-                <button onClick={() => setAssetFilter('all')} className="px-2 py-0.5 rounded-full text-[10px] border font-medium transition-colors" style={assetFilter === 'all' ? { backgroundColor: `${primaryColor}20`, borderColor: primaryColor, color: primaryColor } : { backgroundColor: '#f8fafc', borderColor: '#e2e8f0', color: '#94a3b8' }}>All</button>
-                <button onClick={() => setAssetFilter('image')} className="px-2 py-0.5 rounded-full text-[10px] border font-medium transition-colors" style={assetFilter === 'image' ? { backgroundColor: `${primaryColor}20`, borderColor: primaryColor, color: primaryColor } : { backgroundColor: '#f8fafc', borderColor: '#e2e8f0', color: '#94a3b8' }}>Images</button>
-                <button onClick={() => setAssetFilter('video')} className="px-2 py-0.5 rounded-full text-[10px] border font-medium transition-colors" style={assetFilter === 'video' ? { backgroundColor: `${primaryColor}20`, borderColor: primaryColor, color: primaryColor } : { backgroundColor: '#f8fafc', borderColor: '#e2e8f0', color: '#94a3b8' }}>Videos</button>
+                <button onClick={() => setAssetFilter('all')} className="px-2 py-0.5 rounded-full text-[10px] border font-medium transition-colors" style={assetFilter === 'all' ? { backgroundColor: `${primaryColor}20`, borderColor: primaryColor, color: primaryColor } : { backgroundColor: 'transparent', borderColor: 'rgba(255,255,255,0.1)', color: '#94a3b8' }}>All</button>
+                <button onClick={() => setAssetFilter('image')} className="px-2 py-0.5 rounded-full text-[10px] border font-medium transition-colors" style={assetFilter === 'image' ? { backgroundColor: `${primaryColor}20`, borderColor: primaryColor, color: primaryColor } : { backgroundColor: 'transparent', borderColor: 'rgba(255,255,255,0.1)', color: '#94a3b8' }}>Images</button>
+                <button onClick={() => setAssetFilter('video')} className="px-2 py-0.5 rounded-full text-[10px] border font-medium transition-colors" style={assetFilter === 'video' ? { backgroundColor: `${primaryColor}20`, borderColor: primaryColor, color: primaryColor } : { backgroundColor: 'transparent', borderColor: 'rgba(255,255,255,0.1)', color: '#94a3b8' }}>Videos</button>
             </div>
 
-            <motion.div onDragEnter={() => setIsDragging(true)} onDragLeave={() => setIsDragging(false)} onDrop={() => setIsDragging(false)} animate={{ borderColor: isDragging ? primaryColor : '#e2e8f0' }} className="border-2 border-dashed rounded-xl p-4 text-center transition-colors bg-slate-50 flex-shrink-0">
-                <Upload className="w-5 h-5 text-slate-400 mx-auto mb-1.5" />
-                <p className="text-[11px] text-slate-500">Drop files here</p>
-                <p className="text-[10px] text-slate-400 mt-0.5">MP4, PNG, JPG</p>
+            <motion.div onDragEnter={() => setIsDragging(true)} onDragLeave={() => setIsDragging(false)} onDrop={() => setIsDragging(false)} animate={{ borderColor: isDragging ? primaryColor : 'rgba(255,255,255,0.1)' }} className="border-2 border-dashed rounded-xl p-4 text-center transition-colors bg-white/5 flex-shrink-0">
+                <Upload className="w-5 h-5 text-slate-500 mx-auto mb-1.5" />
+                <p className="text-[11px] text-slate-400">Drop files here</p>
+                <p className="text-[10px] text-slate-500 mt-0.5">MP4, PNG, JPG</p>
             </motion.div>
 
             <div className="space-y-1.5 flex-1 overflow-y-auto pb-6 scrollbar-hide min-h-0">
-                <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Stock Library</p>
+                <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Stock Library</p>
                 {searchingAssets ? (
-                    <div className="flex justify-center py-4"><div className="w-4 h-4 border-2 border-slate-200 border-t-violet-500 rounded-full animate-spin" /></div>
+                    <div className="flex justify-center py-4"><div className="w-4 h-4 border-2 border-white/20 border-t-violet-500 rounded-full animate-spin" /></div>
                 ) : assets.length === 0 ? (
                     <p className="text-[10px] text-slate-400 text-center py-4">No assets found</p>
                 ) : (
                     assets.filter(a => assetFilter === 'all' || a.type === assetFilter).map((asset) => (
-                        <motion.div key={asset.id} whileHover={{ x: 2 }} onClick={() => addAssetToSlide(asset)} className="flex items-center gap-2 p-2 bg-white rounded-lg border border-slate-200 hover:border-slate-300 hover:shadow-sm cursor-pointer transition-all group">
-                            <div className="w-10 h-10 rounded bg-slate-100 flex-shrink-0 overflow-hidden relative border border-slate-200">
-                                {asset.type === 'video' && <div className="absolute inset-0 bg-black/20 flex items-center justify-center z-10"><Film className="w-3 h-3 text-white" /></div>}
+                        <motion.div key={asset.id} whileHover={{ x: 2 }} onClick={() => addAssetToSlide(asset)} className="flex items-center gap-2 p-2 bg-white/5 rounded-lg border border-white/5 hover:border-white/20 hover:shadow-sm cursor-pointer transition-all group">
+                            <div className="w-10 h-10 rounded bg-white/10 flex-shrink-0 overflow-hidden relative border border-white/10">
+                                {asset.type === 'video' && <div className="absolute inset-0 bg-black/40 flex items-center justify-center z-10"><Film className="w-3 h-3 text-white" /></div>}
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img src={asset.thumbnail} alt={asset.tags} className="w-full h-full object-cover" />
                             </div>
                             <div className="flex-1 min-w-0">
-                                <p className="text-[11px] text-slate-700 font-medium truncate capitalize" title={asset.tags}>{asset.tags.split(',')[0]} {asset.type}</p>
-                                <p className="text-[9px] text-slate-400 capitalize truncate">{asset.type} • {asset.user}</p>
+                                <p className="text-[11px] text-slate-200 font-medium truncate capitalize" title={asset.tags}>{asset.tags.split(',')[0]} {asset.type}</p>
+                                <p className="text-[9px] text-slate-500 capitalize truncate">{asset.type} • {asset.user}</p>
                             </div>
-                            <button className="opacity-0 group-hover:opacity-100 p-1 text-slate-400 hover:text-violet-600 transition-opacity flex-shrink-0 bg-violet-50 rounded">
+                            <button className="opacity-0 group-hover:opacity-100 p-1 text-slate-400 hover:text-violet-400 transition-opacity flex-shrink-0 bg-violet-500/10 rounded">
                                 <Plus className="w-3.5 h-3.5" />
                             </button>
                         </motion.div>
@@ -466,18 +466,18 @@ function MusicPanel() {
         <div className="p-3 space-y-3 flex flex-col h-full">
             <div className="relative flex-shrink-0 flex gap-2">
                 <div className="relative flex-1">
-                    <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-400" />
+                    <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-500" />
                     <input
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         onKeyDown={e => e.key === 'Enter' && performSearch(search)}
                         placeholder="Search Freesound..."
-                        className="w-full bg-white border border-slate-200 rounded-lg pl-7 pr-3 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-300 shadow-sm"
+                        className="w-full bg-[#1e1e24] border border-white/10 rounded-lg pl-7 pr-3 py-1.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 shadow-sm"
                     />
                 </div>
                 <button
                     onClick={() => performSearch(search)}
-                    className="bg-violet-600 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold hover:bg-violet-700 transition"
+                    className="bg-violet-600 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold hover:bg-violet-500 transition"
                 >
                     Search
                 </button>
@@ -486,27 +486,27 @@ function MusicPanel() {
             {/* Track list */}
             <div className="space-y-1.5 flex-1 overflow-y-auto min-h-0 pr-1 pb-20 scrollbar-hide">
                 {searching ? (
-                    <div className="flex justify-center p-4"><div className="w-4 h-4 border-2 border-slate-200 border-t-violet-500 rounded-full animate-spin" /></div>
+                    <div className="flex justify-center p-4"><div className="w-4 h-4 border-2 border-white/20 border-t-violet-500 rounded-full animate-spin" /></div>
                 ) : tracks.length === 0 ? (
-                    <p className="text-center text-[10px] text-slate-400 py-4">No tracks found. You may need to add a FREESOUND_API_KEY.</p>
+                    <p className="text-center text-[10px] text-slate-500 py-4">No tracks found. You may need to add a FREESOUND_API_KEY.</p>
                 ) : (
                     tracks.map((track) => {
                         const isPlaying = playing === track.id;
                         const isLoading = loading === track.id;
                         return (
-                            <motion.div key={track.id} whileHover={{ x: 2 }} className="p-2 bg-white border border-slate-200 hover:border-slate-300 hover:shadow-sm rounded-xl cursor-pointer transition-all group">
+                            <motion.div key={track.id} whileHover={{ x: 2 }} className="p-2 bg-white/5 border border-white/5 hover:border-white/20 hover:shadow-sm rounded-xl cursor-pointer transition-all group">
                                 <div className="flex items-center gap-2">
-                                    <button onClick={() => togglePlay(track)} className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-colors" style={{ backgroundColor: isPlaying ? primaryColor : '#f1f5f9' }}>
+                                    <button onClick={() => togglePlay(track)} className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-colors" style={{ backgroundColor: isPlaying ? primaryColor : 'rgba(255,255,255,0.1)' }}>
                                         {isLoading
-                                            ? <div className="w-3 h-3 border border-slate-400 border-t-violet-500 rounded-full animate-spin" />
-                                            : isPlaying ? <Pause className="w-3 h-3 text-white" /> : <Play className="w-3 h-3 text-slate-500 translate-x-0.5" />
+                                            ? <div className="w-3 h-3 border border-slate-500 border-t-violet-400 rounded-full animate-spin" />
+                                            : isPlaying ? <Pause className="w-3 h-3 text-white" /> : <Play className="w-3 h-3 text-slate-300 translate-x-0.5" />
                                         }
                                     </button>
                                     <div className="flex-1 min-w-0">
-                                        <p className="text-[11px] text-slate-700 font-semibold truncate" title={track.name}>{track.name}</p>
-                                        <p className="text-[10px] text-slate-400 truncate">@{track.username}</p>
+                                        <p className="text-[11px] text-slate-200 font-semibold truncate" title={track.name}>{track.name}</p>
+                                        <p className="text-[10px] text-slate-500 truncate">@{track.username}</p>
                                     </div>
-                                    <button onClick={() => addTrackToSlide(track)} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 bg-violet-50 hover:bg-violet-100 rounded text-violet-600">
+                                    <button onClick={() => addTrackToSlide(track)} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 bg-violet-500/10 hover:bg-violet-500/20 rounded text-violet-400">
                                         <Plus className="w-3.5 h-3.5" />
                                     </button>
                                 </div>
@@ -601,12 +601,12 @@ function SfxPanel() {
     return (
         <div className="p-3 space-y-4">
             <div className="space-y-2">
-                <div className="flex items-center gap-2 p-2 bg-slate-50 rounded-xl border border-slate-200 shadow-sm">
+                <div className="flex items-center gap-2 p-2 bg-white/5 rounded-xl border border-white/5 shadow-sm">
                     <div className="w-6 h-6 rounded-lg flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #7c3aed, #2563eb)' }}>
                         <Zap className="w-3.5 h-3.5 text-white" />
                     </div>
                     <div>
-                        <p className="text-[11px] font-bold text-slate-700">ElevenLabs SFX</p>
+                        <p className="text-[11px] font-bold text-slate-200">ElevenLabs SFX</p>
                         <p className="text-[9px] text-slate-400">AI Sound Effect Generation</p>
                     </div>
                 </div>
@@ -615,7 +615,7 @@ function SfxPanel() {
                     <input
                         type="password"
                         placeholder="ElevenLabs API Key (optional if set on server)"
-                        className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-violet-300 shadow-sm"
+                        className="w-full bg-[#1e1e24] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-violet-500 shadow-sm placeholder:text-slate-500"
                         value={apiKey}
                         onChange={e => setApiKey(e.target.value)}
                     />
@@ -623,13 +623,13 @@ function SfxPanel() {
                         value={prompt}
                         onChange={e => setPrompt(e.target.value)}
                         placeholder="Describe a sound (e.g. 'cinematic heavy bass impact')"
-                        className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs focus:outline-none focus:border-violet-300 min-h-[60px] resize-none shadow-sm"
+                        className="w-full bg-[#1e1e24] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-slate-200 focus:outline-none focus:border-violet-500 min-h-[60px] resize-none shadow-sm placeholder:text-slate-500"
                     />
                     <div className="flex gap-2">
                         <input
                             type="number"
                             placeholder="Duration (s) optional"
-                            className="flex-1 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-violet-300 shadow-sm"
+                            className="flex-1 bg-[#1e1e24] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-violet-500 shadow-sm placeholder:text-slate-500"
                             value={duration}
                             onChange={e => setDuration(e.target.value === '' ? '' : Number(e.target.value))}
                             min={0.5} max={22} step={0.5}
@@ -654,12 +654,12 @@ function SfxPanel() {
                         {generatedSfx.map((sfx) => {
                             const isPlaying = playing === sfx.id;
                             return (
-                                <motion.div key={sfx.id} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2 p-2 bg-white border border-slate-200 hover:shadow-sm rounded-xl">
-                                    <button onClick={() => togglePlay(sfx)} className="w-7 h-7 rounded-full flex flex-shrink-0 items-center justify-center transition" style={{ backgroundColor: isPlaying ? primaryColor : '#f1f5f9' }}>
-                                        {isPlaying ? <Pause className="w-3 h-3 text-white" /> : <Play className="w-3 h-3 text-slate-600 translate-x-0.5" />}
+                                <motion.div key={sfx.id} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2 p-2 bg-white/5 border border-white/5 hover:shadow-sm rounded-xl">
+                                    <button onClick={() => togglePlay(sfx)} className="w-7 h-7 rounded-full flex flex-shrink-0 items-center justify-center transition" style={{ backgroundColor: isPlaying ? primaryColor : 'rgba(255,255,255,0.1)' }}>
+                                        {isPlaying ? <Pause className="w-3 h-3 text-white" /> : <Play className="w-3 h-3 text-slate-300 translate-x-0.5" />}
                                     </button>
                                     <div className="flex-1 min-w-0">
-                                        <p className="text-[10px] text-slate-700 truncate font-medium">{sfx.prompt}</p>
+                                        <p className="text-[10px] text-slate-200 truncate font-medium">{sfx.prompt}</p>
                                     </div>
                                     <button onClick={() => downloadSfx(sfx)} className="p-1 text-slate-400 hover:text-blue-500 transition" title="Download SFX">
                                         <Download className="w-3.5 h-3.5" />
@@ -691,7 +691,7 @@ function CaptionsPanel() {
         <div className="p-3 space-y-4">
             {/* Caption Mode */}
             <div>
-                <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold mb-2">Caption Mode</p>
+                <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold mb-2">Caption Mode</p>
                 <div className="grid grid-cols-2 gap-1.5">
                     {MODES.map((m) => {
                         const active = captionMode === m.id;
@@ -700,11 +700,11 @@ function CaptionsPanel() {
                                 key={m.id}
                                 onClick={() => setCaptionMode(m.id)}
                                 className="flex flex-col items-start p-2.5 rounded-xl border text-left transition-all"
-                                style={active ? { borderColor: primaryColor, backgroundColor: `${primaryColor}12` } : { borderColor: '#e2e8f0', backgroundColor: '#f8fafc' }}
+                                style={active ? { borderColor: primaryColor, backgroundColor: `${primaryColor}12` } : { borderColor: 'rgba(255,255,255,0.1)', backgroundColor: 'transparent' }}
                             >
                                 <div className="flex items-center gap-1.5 mb-0.5">
                                     <span className="text-sm">{m.emoji}</span>
-                                    <span className="text-[10px] font-semibold" style={{ color: active ? primaryColor : '#475569' }}>{m.label}</span>
+                                    <span className="text-[10px] font-semibold" style={{ color: active ? primaryColor : '#e2e8f0' }}>{m.label}</span>
                                 </div>
                                 <p className="text-[9px] text-slate-400 leading-snug">{m.desc}</p>
                             </button>
@@ -713,9 +713,8 @@ function CaptionsPanel() {
                 </div>
             </div>
 
-            {/* Caption Style */}
             <div>
-                <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold mb-2">Caption Style</p>
+                <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold mb-2">Caption Style</p>
                 <div className="space-y-2">
                     {CAPTION_STYLES.map((style) => {
                         const isActive = activeCaptionStyleId === style.id;
@@ -727,10 +726,10 @@ function CaptionsPanel() {
                                 whileHover={{ scale: 1.01 }}
                                 whileTap={{ scale: 0.99 }}
                                 className="w-full text-left p-2.5 rounded-xl border transition-all"
-                                style={isActive ? { borderColor: primaryColor, backgroundColor: `${primaryColor}12` } : { borderColor: '#e2e8f0', backgroundColor: '#f8fafc' }}
+                                style={isActive ? { borderColor: primaryColor, backgroundColor: `${primaryColor}12` } : { borderColor: 'rgba(255,255,255,0.1)', backgroundColor: 'transparent' }}
                             >
                                 <div className="flex items-center justify-between mb-2">
-                                    <span className="text-[11px] font-semibold text-slate-700">{style.name}</span>
+                                    <span className="text-[11px] font-semibold text-slate-200">{style.name}</span>
                                     {isActive && <CheckCircle2 className="w-3.5 h-3.5" style={{ color: primaryColor }} />}
                                 </div>
                                 {/* Live preview pill */}
@@ -760,23 +759,21 @@ function CaptionsPanel() {
                 </div>
             </div>
 
-            {/* Font Size */}
             <div>
                 <div className="flex justify-between mb-1">
-                    <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Font Size</p>
-                    <span className="text-[10px] font-mono text-slate-600 font-semibold">{fontSize}px</span>
+                    <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Font Size</p>
+                    <span className="text-[10px] font-mono text-slate-400 font-semibold">{fontSize}px</span>
                 </div>
-                <div className="relative h-1.5 bg-slate-200 border border-slate-300 rounded-full cursor-pointer" onClick={(e) => { const rect = e.currentTarget.getBoundingClientRect(); setFontSize(Math.round(10 + ((e.clientX - rect.left) / rect.width) * 24)); }}>
+                <div className="relative h-1.5 bg-white/10 border border-white/5 rounded-full cursor-pointer" onClick={(e) => { const rect = e.currentTarget.getBoundingClientRect(); setFontSize(Math.round(10 + ((e.clientX - rect.left) / rect.width) * 24)); }}>
                     <div className="absolute left-0 top-0 h-full rounded-full" style={{ width: `${((fontSize - 10) / 24) * 100}%`, backgroundColor: primaryColor }} />
                 </div>
             </div>
 
-            {/* Position */}
             <div>
-                <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold mb-1.5">Position</p>
+                <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold mb-1.5">Position</p>
                 <div className="grid grid-cols-3 gap-1">
                     {(['top', 'center', 'bottom'] as const).map(pos => (
-                        <button key={pos} onClick={() => setPosition(pos)} className="py-1.5 rounded-lg text-[10px] capitalize border transition-colors font-medium" style={position === pos ? { backgroundColor: `${primaryColor}15`, borderColor: primaryColor, color: primaryColor } : { borderColor: '#e2e8f0', color: '#94a3b8', backgroundColor: '#f8fafc' }}>
+                        <button key={pos} onClick={() => setPosition(pos)} className="py-1.5 rounded-lg text-[10px] capitalize border transition-colors font-medium" style={position === pos ? { backgroundColor: `${primaryColor}15`, borderColor: primaryColor, color: primaryColor } : { borderColor: 'rgba(255,255,255,0.1)', color: '#94a3b8', backgroundColor: 'transparent' }}>
                             {pos}
                         </button>
                     ))}
@@ -801,15 +798,15 @@ function FollowPanel() {
     return (
         <div className="p-3 space-y-4">
             {/* Project sharing */}
-            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
-                <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Share Project</p>
+            <div className="p-3 bg-white/5 rounded-xl border border-white/5 space-y-3">
+                <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Share Project</p>
                 <div className="flex items-center gap-2">
-                    <input readOnly value="explainapro.app/p/demo-abc123" className="flex-1 bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-[10px] text-slate-500 focus:outline-none font-mono shadow-sm" />
-                    <button className="px-2 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg text-[10px] text-slate-600 transition-colors flex-shrink-0 font-medium shadow-sm">Copy</button>
+                    <input readOnly value="explainapro.app/p/demo-abc123" className="flex-1 bg-[#1e1e24] border border-white/10 rounded-lg px-2 py-1.5 text-[10px] text-slate-400 focus:outline-none font-mono shadow-sm" />
+                    <button className="px-2 py-1.5 bg-white/10 border border-white/10 hover:bg-white/20 rounded-lg text-[10px] text-slate-200 transition-colors flex-shrink-0 font-medium shadow-sm">Copy</button>
                 </div>
                 <div className="flex gap-2">
-                    {[{ Icon: Twitter, color: '#1D9BF0' }, { Icon: Instagram, color: '#E1306C' }, { Icon: Share2, color: '#6b7280' }].map(({ Icon, color }, i) => (
-                        <motion.button key={i} whileTap={{ scale: 0.9 }} className="flex-1 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center transition-colors shadow-sm">
+                    {[{ Icon: Twitter, color: '#1D9BF0' }, { Icon: Instagram, color: '#E1306C' }, { Icon: Share2, color: '#94a3b8' }].map(({ Icon, color }, i) => (
+                        <motion.button key={i} whileTap={{ scale: 0.9 }} className="flex-1 py-1.5 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors shadow-sm">
                             <Icon className="w-3.5 h-3.5" style={{ color }} />
                         </motion.button>
                     ))}
@@ -821,36 +818,36 @@ function FollowPanel() {
                 onClick={() => setLiked(!liked)}
                 whileTap={{ scale: 0.92 }}
                 className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border transition-all shadow-sm"
-                style={liked ? { borderColor: '#f43f5e', backgroundColor: 'rgba(244,63,94,0.08)' } : { borderColor: '#e2e8f0', backgroundColor: 'white' }}
+                style={liked ? { borderColor: '#f43f5e', backgroundColor: 'rgba(244,63,94,0.1)' } : { borderColor: 'rgba(255,255,255,0.1)', backgroundColor: 'transparent' }}
             >
                 <motion.div animate={{ scale: liked ? [1, 1.3, 1] : 1 }} transition={{ duration: 0.3 }}>
-                    <Heart className="w-4 h-4" fill={liked ? '#f43f5e' : 'none'} style={{ color: liked ? '#f43f5e' : '#71717a' }} />
+                    <Heart className="w-4 h-4" fill={liked ? '#f43f5e' : 'none'} style={{ color: liked ? '#f43f5e' : '#94a3b8' }} />
                 </motion.div>
-                <span className="text-[11px] font-medium" style={{ color: liked ? '#f43f5e' : '#64748b' }}>
+                <span className="text-[11px] font-medium" style={{ color: liked ? '#f43f5e' : '#cbd5e1' }}>
                     {liked ? 'Liked!' : 'Like this template'}
                 </span>
             </motion.button>
 
             {/* Creator social */}
             <div>
-                <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold mb-2">Follow the Creator</p>
+                <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold mb-2">Follow the Creator</p>
                 <div className="space-y-2">
                     {SOCIAL_PLATFORMS.map((platform) => {
                         const isFollowed = followed[platform.name];
                         return (
-                            <div key={platform.name} className="flex items-center gap-2.5 p-2 bg-white rounded-xl border border-slate-200 shadow-sm">
+                            <div key={platform.name} className="flex items-center gap-2.5 p-2 bg-white/5 rounded-xl border border-white/5 shadow-sm">
                                 <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${platform.color}15` }}>
                                     <platform.icon className="w-3.5 h-3.5" style={{ color: platform.color }} />
                                 </div>
                                 <div className="flex-1 min-w-0">
-                                    <p className="text-[11px] text-slate-700 font-semibold">{platform.name}</p>
-                                    <p className="text-[10px] text-slate-400">{platform.handle} · {platform.followers}</p>
+                                    <p className="text-[11px] text-slate-200 font-semibold">{platform.name}</p>
+                                    <p className="text-[10px] text-slate-500">{platform.handle} · {platform.followers}</p>
                                 </div>
                                 <motion.button
                                     onClick={() => setFollowed(prev => ({ ...prev, [platform.name]: !prev[platform.name] }))}
                                     whileTap={{ scale: 0.9 }}
                                     className="text-[10px] font-semibold px-2.5 py-1 rounded-lg border transition-all"
-                                    style={isFollowed ? { borderColor: platform.color, color: platform.color, backgroundColor: `${platform.color}12` } : { borderColor: '#e2e8f0', color: '#94a3b8', backgroundColor: '#f8fafc' }}
+                                    style={isFollowed ? { borderColor: platform.color, color: platform.color, backgroundColor: `${platform.color}12` } : { borderColor: 'rgba(255,255,255,0.1)', color: '#94a3b8', backgroundColor: 'transparent' }}
                                 >
                                     {isFollowed ? '✓ Following' : 'Follow'}
                                 </motion.button>
@@ -861,11 +858,11 @@ function FollowPanel() {
             </div>
 
             {/* Rating */}
-            <div className="p-2.5 bg-white rounded-xl border border-slate-200 shadow-sm">
-                <p className="text-[10px] text-slate-500 mb-2">Rate this template</p>
+            <div className="p-2.5 bg-white/5 rounded-xl border border-white/5 shadow-sm">
+                <p className="text-[10px] text-slate-400 mb-2">Rate this template</p>
                 <div className="flex gap-1">
                     {[1, 2, 3, 4, 5].map((star) => (
-                        <motion.button key={star} whileTap={{ scale: 0.8 }} className="text-slate-300 hover:text-amber-400 transition-colors">
+                        <motion.button key={star} whileTap={{ scale: 0.8 }} className="text-slate-600 hover:text-amber-400 transition-colors">
                             <Star className="w-4 h-4" />
                         </motion.button>
                     ))}
@@ -906,10 +903,10 @@ function EffectsPanel() {
 
     return (
         <div className="p-3 space-y-4">
-            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
-                <div className="p-2.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
-                    <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide">Visual Effects</p>
-                    <span className="text-[10px] bg-white px-1.5 py-0.5 rounded text-slate-600 border border-slate-200 font-medium max-w-[120px] truncate">
+            <div className="bg-[#1e1e24] border border-white/5 rounded-xl overflow-hidden shadow-sm">
+                <div className="p-2.5 bg-white/[0.02] border-b border-white/5 flex items-center justify-between">
+                    <p className="text-[10px] font-semibold text-slate-200 uppercase tracking-wide">Visual Effects</p>
+                    <span className="text-[10px] bg-white/5 px-1.5 py-0.5 rounded text-slate-400 border border-white/10 font-medium max-w-[120px] truncate">
                         {activeSlide.title}
                     </span>
                 </div>
@@ -921,13 +918,13 @@ function EffectsPanel() {
                                 <button
                                     key={fx.id}
                                     onClick={() => updateSlide(activeSlide.id, { vfx: fx.id === 'none' ? undefined : fx.id })}
-                                    className="p-2 text-left rounded-lg border transition-all hover:bg-slate-50"
-                                    style={isActive ? { borderColor: primaryColor, backgroundColor: `${primaryColor}10` } : { borderColor: '#e2e8f0', backgroundColor: '#fff' }}
+                                    className="p-2 text-left rounded-lg border transition-all hover:bg-white/5"
+                                    style={isActive ? { borderColor: primaryColor, backgroundColor: `${primaryColor}10` } : { borderColor: 'rgba(255,255,255,0.1)', backgroundColor: 'transparent' }}
                                 >
-                                    <p className="text-[11px] font-medium" style={isActive ? { color: primaryColor } : { color: '#334155' }}>
+                                    <p className="text-[11px] font-medium" style={isActive ? { color: primaryColor } : { color: '#e2e8f0' }}>
                                         {fx.label}
                                     </p>
-                                    <p className="text-[9px] text-slate-400 mt-0.5" style={isActive ? { color: primaryColor, opacity: 0.8 } : {}}>
+                                    <p className="text-[9px] text-slate-500 mt-0.5" style={isActive ? { color: primaryColor, opacity: 0.8 } : {}}>
                                         {fx.desc}
                                     </p>
                                 </button>
@@ -937,9 +934,9 @@ function EffectsPanel() {
                 </div>
             </div>
 
-            <div className="bg-slate-50 rounded-lg p-3 border border-slate-200">
-                <p className="text-[10px] text-slate-500 mb-2 font-medium">Effect Preview Note</p>
-                <p className="text-[10px] text-slate-400 leading-relaxed">
+            <div className="bg-white/5 rounded-lg p-3 border border-white/10">
+                <p className="text-[10px] text-slate-400 mb-2 font-medium">Effect Preview Note</p>
+                <p className="text-[10px] text-slate-500 leading-relaxed">
                     Selecting a visual effect updates the current slide. The Remotion canvas preview on the right will instantly reflect these changes.
                 </p>
             </div>
@@ -965,9 +962,9 @@ export default function LeftSidebar() {
     };
 
     return (
-        <div className="flex h-full border border-slate-200 flex-shrink-0 bg-white rounded-xl overflow-hidden shadow-sm">
+        <div className="flex h-full border-r border-white/5 flex-shrink-0 bg-[#18181B] shadow-sm">
             {/* Icon nav rail */}
-            <div className="flex flex-col items-center py-2 px-1 gap-0.5 border-r border-slate-200 w-14 bg-slate-50/50">
+            <div className="flex flex-col items-center py-2 px-1 gap-0.5 border-r border-white/5 w-14 bg-[#141417]">
                 {TABS.map(({ key, icon: Icon, label }) => {
                     const isActive = activeTab === key;
                     return (
@@ -975,7 +972,7 @@ export default function LeftSidebar() {
                             key={key}
                             onClick={() => setActiveTab(key)}
                             whileTap={{ scale: 0.95 }}
-                            className={`flex flex-col items-center gap-0.5 py-2 px-1 w-full rounded-lg transition-colors relative ${!isActive ? 'hover:bg-slate-100' : ''}`}
+                            className={`flex flex-col items-center gap-0.5 py-2 px-1 w-full rounded-lg transition-colors relative ${!isActive ? 'hover:bg-white/5' : ''}`}
                             style={isActive ? { backgroundColor: `${primaryColor}18` } : {}}
                         >
                             {isActive && (
@@ -993,9 +990,9 @@ export default function LeftSidebar() {
             </div>
 
             {/* Panel content */}
-            <div className="w-[260px] flex flex-col overflow-hidden bg-slate-50/50">
-                <div className="px-3 py-2 border-b border-slate-200 flex-shrink-0 bg-slate-100/50">
-                    <p className="text-[10px] font-bold uppercase tracking-wide text-slate-600">
+            <div className="w-[260px] flex flex-col overflow-hidden bg-[#18181B]">
+                <div className="px-3 py-2 border-b border-white/5 flex-shrink-0 bg-white/[0.02]">
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
                         {TABS.find(t => t.key === activeTab)?.label}
                     </p>
                 </div>

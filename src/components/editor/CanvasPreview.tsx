@@ -155,10 +155,10 @@ export default function CanvasPreview() {
             {/* Canvas Area */}
             <div className="flex-1 flex items-center justify-center p-6 relative overflow-hidden">
                 {/* Background */}
-                <div className="absolute inset-0 pointer-events-none bg-slate-100">
+                <div className="absolute inset-0 pointer-events-none bg-[#141417]">
                     <div className="absolute inset-0 opacity-[0.03]"
                         style={{
-                            backgroundImage: 'linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)',
+                            backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)',
                             backgroundSize: '32px 32px',
                         }}
                     />
@@ -167,8 +167,7 @@ export default function CanvasPreview() {
                 </div>
 
                 {/* 16:9 Video Canvas */}
-                <div className="relative w-full max-w-2xl aspect-video rounded-xl overflow-hidden shadow-xl border border-slate-200 bg-white group"
-                    style={{ boxShadow: `0 24px 48px -12px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.05)` }}>
+                <div className="relative w-full max-w-2xl aspect-video rounded-xl overflow-hidden shadow-[0_0_0_1px_rgba(255,255,255,0.05),0_24px_48px_-12px_rgba(0,0,0,0.5)] bg-black group border border-white/10">
                     {playerNode}
 
                     {/* LIVE badge */}
@@ -189,11 +188,11 @@ export default function CanvasPreview() {
             </div>
 
             {/* Playback Controls */}
-            <div className="flex-shrink-0 h-14 border-t border-slate-200 flex items-center px-6 gap-4 bg-slate-50">
+            <div className="flex-shrink-0 h-14 border-t border-white/5 flex items-center px-6 gap-4 bg-[#1e1e24] shadow-[0_-4px_24px_-8px_rgba(0,0,0,0.2)]">
                 <div className="flex items-center gap-2">
                     <button
                         onClick={() => setPlayheadPosition(0)}
-                        className="p-1 transition-colors text-slate-500 hover:text-slate-800"
+                        className="p-1 transition-colors text-slate-400 hover:text-slate-200"
                     >
                         <SkipBack className="w-4 h-4" />
                     </button>
@@ -207,14 +206,14 @@ export default function CanvasPreview() {
                     </motion.button>
                     <button
                         onClick={() => setPlayheadPosition(Math.min(playheadPosition + 5, DURATION))}
-                        className="p-1 transition-colors text-slate-500 hover:text-slate-800"
+                        className="p-1 transition-colors text-slate-400 hover:text-slate-200"
                     >
                         <SkipForward className="w-4 h-4" />
                     </button>
                 </div>
 
                 {/* Progress Bar */}
-                <div className="flex-1 relative h-1.5 rounded-full cursor-pointer group bg-slate-200"
+                <div className="flex-1 relative h-1.5 rounded-full cursor-pointer group bg-white/10 border border-white/5 shadow-inner"
                     onClick={(e) => {
                         const rect = e.currentTarget.getBoundingClientRect();
                         const ratio = (e.clientX - rect.left) / rect.width;
@@ -234,10 +233,10 @@ export default function CanvasPreview() {
                 </div>
 
                 {/* Timecode */}
-                <div className="font-mono text-xs font-semibold text-slate-500">
+                <div className="font-mono text-xs font-semibold text-slate-400">
                     {formatTime(playheadPosition)} / {formatTime(totalDuration)}
                 </div>
-                <Volume2 className="w-5 h-5 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer" />
+                <Volume2 className="w-5 h-5 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer" />
             </div>
         </div>
     );
