@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String    @id @default(cuid())
+  email             String    @unique
+  name              String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  projects          Project[]
+  subscriptionTier  String    @default("free")
+  stripeCustomerId  String?
+}
+
+model Project {
+  id              String         @id @default(cuid())
+  title           String
+  description     String?
+  category        String
+  status          String         @default("draft")
+  userId          String
+  user            User           @relation(fields: [userId], references: [id])
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  slides          Slide[]
+  renderJob       RenderJob?
+  settings        ProjectSettings?
+}
+
+model Slide {
+  id           String   @id @default(cuid())
+  projectId    String
+  project      Project  @relation(fields: [projectId], references: [id])
+  order        Int
+  script       String
+  imageUrl     String?
+  videoUrl     String?
+  duration     Float
+  voiceUrl     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ProjectSettings {
+  id              String @id @default(cuid())
+  projectId       String @unique
+  project         Project @relation(fields: [projectId], references: [id])
+  duration        Int
+  tone            String
+  slideCount      Int
+  assetType       String // "image" or "video"
+  videoProvider   String // "pexels" or "veo3"
+  voiceId         String?
+  musicStyle      String?
+}
+
+model RenderJob {
+  id            String   @id @default(cuid())
+  projectId     String   @unique
+  project       Project  @relation(fields: [projectId], references: [id])
+  status        String   @default("pending") // pending, processing, completed, failed
+  progress      Float    @default(0)
+  videoUrl      String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}

@@ -23,6 +23,9 @@ const VOICES = [
     { id: 'onwK4e9ZLuTAKqWW03F9', name: 'Charlie', accent: 'Australian', gender: 'M', style: 'Natural' },
     { id: 'XB0fDUnXU5powFXDhCwa', name: 'Charlotte', accent: 'Swedish', gender: 'F', style: 'Elegant' },
     { id: 'cgSgspJ2msm6clMCkdW9', name: 'Jessica', accent: 'American', gender: 'F', style: 'Expressive' },
+    // Nigerian Voices
+    { id: 'gsyHQ9kWCDIipR26RqQ1', name: 'NZ', accent: 'Nigerian', gender: 'M', style: 'Pro' },
+    { id: '9Dbo4hEvXQ5l7MXGZFQA', name: 'Olufunmilola', accent: 'Nigerian', gender: 'F', style: 'Yoruba' },
 ];
 
 const MODELS = [

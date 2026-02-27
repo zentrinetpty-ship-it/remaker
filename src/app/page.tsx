@@ -7,11 +7,14 @@ import {
   Sparkles, ArrowRight, Clock, Mic2, Wand2, Newspaper,
   Lightbulb, Palette, BookOpen, User, GraduationCap, BarChart3,
   Search, Globe, Zap, ChevronDown, ChevronUp, Play, Upload, Loader2, Video,
-  Star, Check
+  Star, Check, Layers, Image as ImageIcon
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { useProjectStore, VideoCategory } from '@/store/useProjectStore';
+import { useAuth } from '@/contexts/AuthContext';
+import { AuthModal } from '@/components/AuthModal';
+import { UserMenu, AuthButton } from '@/components/UserMenu';
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 const CATEGORIES: {
@@ -229,7 +232,12 @@ function TrustBadge({ text }: { text: string }) {
 // ── Main ──────────────────────────────────────────────────────────────────────
 export default function LandingPage() {
   const router = useRouter();
-  const { setRawInput, setInputType, setStep, setVideoDuration, setVideoTone, setVideoCategory, setVideoCountry } = useProjectStore();
+  const { user, isLoading: authLoading } = useAuth();
+  const {
+    setRawInput, setInputType, setStep, setVideoDuration,
+    setVideoTone, setVideoCategory, setVideoCountry,
+    setSlideCount, setAssetType, setVideoProvider
+  } = useProjectStore();
 
   const [selectedCategory, setSelectedCategory] = useState<VideoCategory>('explainer');
   const [inputValue, setInputValue] = useState('');
@@ -237,8 +245,13 @@ export default function LandingPage() {
   const [country, setCountry] = useState<string>('Global');
   const [duration, setDuration] = useState(30);
   const [tone, setTone] = useState('professional');
+  const [slideCount, setLocalSlideCount] = useState(5);
+  const [assetType, setLocalAssetType] = useState<'image' | 'video'>('image');
+  const [videoProvider, setLocalVideoProvider] = useState<'pexels' | 'veo3'>('pexels');
+
   const [showTone, setShowTone] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const categoryBarRef = useRef<HTMLDivElement>(null);
 
@@ -278,6 +291,13 @@ export default function LandingPage() {
 
   const handleSubmit = () => {
     if (!inputValue.trim() || isSubmitting) return;
+    
+    // Check if user is authenticated
+    if (!user) {
+      setShowAuthModal(true);
+      return;
+    }
+    
     setIsSubmitting(true);
     setRawInput(inputValue.trim());
     setInputType(cat.defaultMode);
@@ -285,6 +305,9 @@ export default function LandingPage() {
     setVideoTone(tone);
     setVideoCategory(selectedCategory);
     setVideoCountry(country === 'Global' ? null : country);
+    setSlideCount(slideCount);
+    setAssetType(assetType);
+    setVideoProvider(videoProvider);
     setStep('processing');
     router.push('/create');
   };
@@ -324,17 +347,10 @@ export default function LandingPage() {
           ))}
         </div>
 
-        {/* CTA */}
-        <motion.button
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
-          onClick={handleSubmit}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white shadow-lg"
-          style={{ background: cat.gradient }}
-        >
-          <Zap className="w-3.5 h-3.5" />
-          Start Free
-        </motion.button>
+        {/* Auth/User Menu */}
+        {!authLoading && (
+          user ? <UserMenu /> : <AuthButton onOpen={() => setShowAuthModal(true)} />
+        )}
       </motion.nav>
 
       {/* ── Hero Section ───────────────────────────────────────────────────── */}
@@ -603,27 +619,100 @@ export default function LandingPage() {
             {/* ── Divider ── */}
             <div className="mx-6" style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent)' }} />
 
-            {/* ── Duration pills ── */}
-            <div className="px-6 pt-4 pb-3">
-              <div className="flex items-center gap-1.5 mb-2.5">
-                <Clock className="w-3 h-3 text-slate-500" />
-                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Duration</span>
+            {/* ── Settings Row: Duration, Slides, Type ── */}
+            <div className="px-6 py-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+              {/* Duration */}
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-1.5">
+                  <Clock className="w-3 h-3 text-slate-500" />
+                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Duration</span>
+                </div>
+                <select
+                  value={duration}
+                  onChange={e => setDuration(Number(e.target.value))}
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs font-semibold text-slate-300 outline-none focus:border-violet-500 transition-colors"
+                >
+                  {DURATIONS.map(d => (
+                    <option key={d.value} value={d.value}>{d.label}</option>
+                  ))}
+                </select>
               </div>
-              <div className="flex gap-1.5 flex-wrap">
-                {DURATIONS.map(d => (
-                  <motion.button
-                    key={d.value}
-                    onClick={() => setDuration(d.value)}
-                    whileTap={{ scale: 0.9 }}
-                    className="px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all"
-                    style={duration === d.value
-                      ? { background: cat.gradient, color: '#fff', borderColor: 'transparent', boxShadow: `0 2px 12px ${cat.color}40` }
-                      : { background: 'rgba(255,255,255,0.04)', color: '#64748b', borderColor: 'rgba(255,255,255,0.08)' }
-                    }
-                  >{d.label}</motion.button>
-                ))}
+
+              {/* Slide Count */}
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-1.5">
+                  <Layers className="w-3 h-3 text-slate-500" />
+                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Slide Count</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <input
+                    type="range"
+                    min="1"
+                    max="20"
+                    value={slideCount}
+                    onChange={e => setLocalSlideCount(Number(e.target.value))}
+                    className="flex-1 accent-violet-500"
+                  />
+                  <span className="text-xs font-bold text-slate-300 w-12 text-right">{slideCount} slides</span>
+                </div>
               </div>
+
+              {/* Asset Type */}
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-1.5">
+                  <ImageIcon className="w-3 h-3 text-slate-500" />
+                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Visual Style</span>
+                </div>
+                <div className="flex bg-white/5 p-1 rounded-xl border border-white/10">
+                  <button
+                    onClick={() => setLocalAssetType('image')}
+                    className="flex-1 text-xs font-semibold py-1 rounded-lg transition-all"
+                    style={assetType === 'image' ? { background: 'rgba(255,255,255,0.1)', color: '#fff' } : { color: '#64748b' }}
+                  >
+                    Images
+                  </button>
+                  <button
+                    onClick={() => setLocalAssetType('video')}
+                    className="flex-1 text-xs font-semibold py-1 rounded-lg transition-all"
+                    style={assetType === 'video' ? { background: 'rgba(255,255,255,0.1)', color: '#fff' } : { color: '#64748b' }}
+                  >
+                    Videos
+                  </button>
+                </div>
+              </div>
+
             </div>
+
+            {/* ── Sub-Settings: Video Provider ── */}
+            <AnimatePresence>
+              {assetType === 'video' && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="px-6 pb-2"
+                >
+                  <div className="flex items-center justify-end gap-3 p-3 bg-violet-500/10 rounded-xl border border-violet-500/20">
+                    <span className="text-[10px] font-semibold text-violet-300 uppercase tracking-wider flex-1">Video Generation Engine</span>
+
+                    <button
+                      onClick={() => setLocalVideoProvider('pexels')}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${videoProvider === 'pexels' ? 'bg-violet-500 text-white shadow-lg' : 'bg-black/20 text-slate-400 hover:text-white'}`}
+                    >
+                      Pexels Stock
+                    </button>
+                    <button
+                      onClick={() => setLocalVideoProvider('veo3')}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 ${videoProvider === 'veo3' ? 'bg-violet-500 text-white shadow-lg' : 'bg-black/20 text-slate-400 hover:text-white'}`}
+                    >
+                      <Sparkles className="w-3 h-3" />
+                      Google Veo 3
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* ── Tone toggle ── */}
             <div className="px-6 pb-3">
@@ -801,6 +890,12 @@ export default function LandingPage() {
           </div>
         </div>
       </footer>
+
+      {/* Auth Modal */}
+      <AuthModal 
+        isOpen={showAuthModal} 
+        onClose={() => setShowAuthModal(false)} 
+      />
     </div>
   );
 }

@@ -84,51 +84,7 @@ export default function CanvasPreview() {
         if (playheadPosition >= totalDuration) setIsPlaying(false);
     }, [playheadPosition, setIsPlaying, totalDuration]);
 
-    useEffect(() => {
-        if (!project?.slides) return;
-        let cursor = 0;
-        project.slides.forEach(slide => {
-            const audioEl = audioRefs.current[slide.id];
-            const slideStart = cursor;
-            const slideEnd = cursor + (slide.duration || 6);
-            cursor = slideEnd;
-            if (!audioEl || !slide.voiceUrl) return;
-            const isActive = playheadPosition >= slideStart && playheadPosition < slideEnd;
-            const offsetWithinSlide = playheadPosition - slideStart;
-            if (isActive) {
-                if (isPlaying) {
-                    const duration = audioEl.duration || 0;
-                    const isFinished = (duration > 0 && offsetWithinSlide >= duration) || audioEl.ended;
-                    if (!isFinished) {
-                        if (Math.abs(audioEl.currentTime - offsetWithinSlide) > 0.5) {
-                            audioEl.currentTime = Math.max(0, offsetWithinSlide);
-                        }
-                        if (audioEl.paused) {
-                            const playPromise = audioEl.play();
-                            if (playPromise !== undefined) {
-                                playPromise.catch(e => console.error('Audio play error:', e));
-                            }
-                        }
-                    } else {
-                        if (!audioEl.paused) audioEl.pause();
-                    }
-                } else {
-                    if (!audioEl.paused) audioEl.pause();
-                    const duration = audioEl.duration || 0;
-                    if (duration === 0 || offsetWithinSlide < duration) {
-                        if (Math.abs(audioEl.currentTime - offsetWithinSlide) > 0.1) {
-                            audioEl.currentTime = Math.max(0, offsetWithinSlide);
-                        }
-                    }
-                }
-            } else {
-                if (!audioEl.paused) audioEl.pause();
-                if (playheadPosition < slideStart && audioEl.currentTime !== 0) {
-                    audioEl.currentTime = 0;
-                }
-            }
-        });
-    }, [playheadPosition, isPlaying, project?.slides]);
+    // Removed custom HTML5 audio sync; we now use Remotion's native <Audio> in MainVideo
 
     const formatTime = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
@@ -171,46 +127,49 @@ export default function CanvasPreview() {
 
     const showCaption = captionText.trim().length > 0;
 
+    const playerNode = useMemo(() => (
+        <Player
+            ref={playerRef}
+            component={MainVideo}
+            inputProps={{
+                slides: project?.slides || [],
+                primaryColor,
+                selectedFont,
+                captionMode,
+                captionStyleId: activeCaptionStyleId,
+                captionText,
+            }}
+            durationInFrames={Math.max(150, Math.floor(totalDuration * 30))}
+            fps={30}
+            compositionWidth={1280}
+            compositionHeight={720}
+            style={{ width: '100%', height: '100%' }}
+            controls={false}
+        />
+    ), [project?.slides, primaryColor, selectedFont, captionMode, activeCaptionStyleId, totalDuration, captionText]);
+
     return (
-        <div className="flex flex-col h-full" style={{ background: '#07090e' }}>
-            {project?.slides?.map(s => (
-                s.voiceUrl && <audio key={s.id} ref={el => { audioRefs.current[s.id] = el }} src={s.voiceUrl} preload="auto" />
-            ))}
+        <div className="flex flex-col h-full bg-transparent">
+            {/* Manual HTML5 audio tags removed */}
 
             {/* Canvas Area */}
             <div className="flex-1 flex items-center justify-center p-6 relative overflow-hidden">
                 {/* Background */}
-                <div className="absolute inset-0 pointer-events-none">
-                    <div className="absolute inset-0 opacity-[0.04]"
+                <div className="absolute inset-0 pointer-events-none bg-slate-100">
+                    <div className="absolute inset-0 opacity-[0.03]"
                         style={{
-                            backgroundImage: 'linear-gradient(rgba(100,130,200,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(100,130,200,0.3) 1px, transparent 1px)',
+                            backgroundImage: 'linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)',
                             backgroundSize: '32px 32px',
                         }}
                     />
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-64 rounded-full opacity-10 blur-3xl"
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-64 rounded-full opacity-[0.05] blur-3xl"
                         style={{ backgroundColor: primaryColor }} />
                 </div>
 
                 {/* 16:9 Video Canvas */}
-                <div className="relative w-full max-w-2xl aspect-video rounded-2xl overflow-hidden shadow-2xl group"
-                    style={{ border: '1px solid rgba(255,255,255,0.08)', boxShadow: `0 32px 64px -16px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.04)` }}>
-                    <Player
-                        ref={playerRef}
-                        component={MainVideo}
-                        inputProps={{
-                            slides: project?.slides || [],
-                            primaryColor,
-                            selectedFont,
-                            captionMode,
-                            captionStyleId: activeCaptionStyleId,
-                        }}
-                        durationInFrames={Math.max(150, Math.floor(totalDuration * 30))}
-                        fps={30}
-                        compositionWidth={1280}
-                        compositionHeight={720}
-                        style={{ width: '100%', height: '100%' }}
-                        controls={false}
-                    />
+                <div className="relative w-full max-w-2xl aspect-video rounded-xl overflow-hidden shadow-xl border border-slate-200 bg-white group"
+                    style={{ boxShadow: `0 24px 48px -12px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.05)` }}>
+                    {playerNode}
 
                     {/* LIVE badge */}
                     <AnimatePresence>
@@ -230,36 +189,32 @@ export default function CanvasPreview() {
             </div>
 
             {/* Playback Controls */}
-            <div className="flex-shrink-0 h-14 border-t flex items-center px-6 gap-4"
-                style={{ background: '#1a1d27', borderColor: '#252836' }}>
+            <div className="flex-shrink-0 h-14 border-t border-slate-200 flex items-center px-6 gap-4 bg-slate-50">
                 <div className="flex items-center gap-2">
                     <button
                         onClick={() => setPlayheadPosition(0)}
-                        className="p-1 transition-colors hover:text-white"
-                        style={{ color: '#5a6178' }}
+                        className="p-1 transition-colors text-slate-500 hover:text-slate-800"
                     >
                         <SkipBack className="w-4 h-4" />
                     </button>
                     <motion.button
                         whileTap={{ scale: 0.9 }}
                         onClick={() => setIsPlaying(!isPlaying)}
-                        className="w-9 h-9 rounded-full flex items-center justify-center text-white shadow-lg"
-                        style={{ backgroundColor: primaryColor, boxShadow: `0 4px 16px ${primaryColor}50` }}
+                        className="w-8 h-8 rounded-full flex items-center justify-center text-white shadow-sm"
+                        style={{ backgroundColor: primaryColor }}
                     >
-                        {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 translate-x-0.5" />}
+                        {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 translate-x-[1px]" />}
                     </motion.button>
                     <button
                         onClick={() => setPlayheadPosition(Math.min(playheadPosition + 5, DURATION))}
-                        className="p-1 transition-colors hover:text-white"
-                        style={{ color: '#5a6178' }}
+                        className="p-1 transition-colors text-slate-500 hover:text-slate-800"
                     >
                         <SkipForward className="w-4 h-4" />
                     </button>
                 </div>
 
                 {/* Progress Bar */}
-                <div className="flex-1 relative h-1.5 rounded-full cursor-pointer group"
-                    style={{ background: '#252836' }}
+                <div className="flex-1 relative h-1.5 rounded-full cursor-pointer group bg-slate-200"
                     onClick={(e) => {
                         const rect = e.currentTarget.getBoundingClientRect();
                         const ratio = (e.clientX - rect.left) / rect.width;
@@ -273,16 +228,16 @@ export default function CanvasPreview() {
                         style={{ width: `${(playheadPosition / totalDuration) * 100}%`, backgroundColor: primaryColor }}
                     />
                     <div
-                        className="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-2 shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
-                        style={{ left: `${(playheadPosition / totalDuration) * 100}%`, marginLeft: '-6px', backgroundColor: primaryColor, borderColor: '#1a1d27' }}
+                        className="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity border border-white"
+                        style={{ left: `${(playheadPosition / totalDuration) * 100}%`, marginLeft: '-6px', backgroundColor: primaryColor }}
                     />
                 </div>
 
                 {/* Timecode */}
-                <div className="font-mono text-xs font-semibold" style={{ color: '#5a6178' }}>
+                <div className="font-mono text-xs font-semibold text-slate-500">
                     {formatTime(playheadPosition)} / {formatTime(totalDuration)}
                 </div>
-                <Volume2 className="w-4 h-4" style={{ color: '#363a50' }} />
+                <Volume2 className="w-5 h-5 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer" />
             </div>
         </div>
     );

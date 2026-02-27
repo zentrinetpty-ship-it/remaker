@@ -242,11 +242,12 @@ export async function POST(req: NextRequest) {
       duration = 30,
       tone = 'professional',
       category = 'explainer',
+      slideCount = 5,
     } = await req.json();
 
     const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
 
-    const targetSlides = duration <= 30 ? 4 : duration <= 60 ? 5 : duration <= 120 ? 6 : 8;
+    const targetSlides = slideCount;
     const avgSlideDur = Math.round(duration / targetSlides);
 
     const prompt = buildMasterPrompt(input, type, duration, tone, category as Category, targetSlides, avgSlideDur);

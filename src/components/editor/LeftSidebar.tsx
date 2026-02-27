@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
     FileText, Image, Wand2, Upload, Search, ChevronRight,
     Music2, Zap, Type, Users, Play, Pause, Plus, Mic2,
-    Heart, Share2, Twitter, Instagram, Youtube, Star, CheckCircle2, Film, Loader2
+    Heart, Share2, Twitter, Instagram, Youtube, Star, CheckCircle2, Film, Loader2, Download
 } from 'lucide-react';
 import { useBrandKitStore } from '@/store/useBrandKitStore';
 import AiGenerationPanel from '@/components/editor/AiGenerationPanel';
@@ -19,70 +19,6 @@ const SCRIPT_SEGMENTS = [
     { id: '2', time: '0:08', text: 'With our powerful Canvas-first approach, creating stunning explainer videos has never been easier.' },
     { id: '3', time: '0:16', text: 'Simply drag your assets, configure your brand kit, and let our AI handle the rest.' },
     { id: '4', time: '0:24', text: 'From dynamic subtitles to intelligent transitions, every detail is handled with precision.' },
-];
-
-const MOCK_ASSETS = [
-    { id: 'a1', name: 'hero-bg.mp4', type: 'video', match: 98 },
-    { id: 'a2', name: 'product-demo.png', type: 'image', match: 91 },
-    { id: 'a3', name: 'intro-music.mp3', type: 'audio', match: 87 },
-    { id: 'a4', name: 'logo-anim.mp4', type: 'video', match: 75 },
-];
-
-const MUSIC_TRACKS = [
-    {
-        id: 'm1', title: 'Neon Drift', artist: 'Synthwave Studio', duration: '2:34', bpm: 128, mood: 'Energetic', genre: 'Electronic',
-        url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'
-    },
-    {
-        id: 'm2', title: 'Morning Light', artist: 'Calm Horizon', duration: '3:12', bpm: 72, mood: 'Calm', genre: 'Ambient',
-        url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'
-    },
-    {
-        id: 'm3', title: 'Corporate Rise', artist: 'Pro Media', duration: '2:08', bpm: 110, mood: 'Professional', genre: 'Corporate',
-        url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'
-    },
-    {
-        id: 'm4', title: 'Epic Journey', artist: 'Cinematic Co', duration: '3:55', bpm: 95, mood: 'Inspiring', genre: 'Cinematic',
-        url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3'
-    },
-    {
-        id: 'm5', title: 'Pixel Beat', artist: 'LoFi Labs', duration: '2:47', bpm: 85, mood: 'Relaxed', genre: 'Lo-Fi',
-        url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3'
-    },
-    {
-        id: 'm6', title: 'Tech Forward', artist: 'Future Sound', duration: '2:21', bpm: 120, mood: 'Energetic', genre: 'Electronic',
-        url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3'
-    },
-];
-
-const SFX_CATEGORIES = [
-    {
-        category: 'UI / Digital',
-        items: [
-            { id: 's1', name: 'Button Click', duration: '0.2s', url: 'https://www.soundjay.com/buttons/sounds/button-09.mp3' },
-            { id: 's2', name: 'Notification Ding', duration: '0.5s', url: 'https://www.soundjay.com/buttons/sounds/button-30.mp3' },
-            { id: 's3', name: 'Success Chime', duration: '0.8s', url: 'https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3' },
-            { id: 's4', name: 'Error Buzz', duration: '0.3s', url: 'https://www.soundjay.com/misc/sounds/fail-buzzer-01.mp3' },
-            { id: 's5', name: 'Keyboard Type', duration: '0.1s', url: 'https://www.soundjay.com/mechanical/sounds/typewriter-key-1.mp3' },
-        ]
-    },
-    {
-        category: 'Transitions',
-        items: [
-            { id: 's6', name: 'Whoosh Slide', duration: '0.4s', url: 'https://www.soundjay.com/misc/sounds/swoosh-1.mp3' },
-            { id: 's7', name: 'Pop In', duration: '0.3s', url: 'https://www.soundjay.com/misc/sounds/pop-1.mp3' },
-            { id: 's8', name: 'Swoosh Out', duration: '0.5s', url: 'https://www.soundjay.com/misc/sounds/swoosh-3.mp3' },
-            { id: 's9', name: 'Cinematic Hit', duration: '1.0s', url: 'https://www.soundjay.com/misc/sounds/drum-beat-1.mp3' },
-        ]
-    },
-    {
-        category: 'Nature & Ambient',
-        items: [
-            { id: 's10', name: 'Crowd Applause', duration: '3.0s', url: 'https://www.soundjay.com/human/sounds/applause-8.mp3' },
-            { id: 's11', name: 'Rain Ambience', duration: '5.0s', url: 'https://www.soundjay.com/nature/sounds/rain-02.mp3' },
-            { id: 's12', name: 'Typing Keys', duration: '0.8s', url: 'https://www.soundjay.com/mechanical/sounds/typewriter-key-1.mp3' },
-        ]
-    }
 ];
 
 export const CAPTION_STYLES = [
@@ -152,7 +88,7 @@ export const useCaptionStore = create<CaptionStore>((set) => ({
     setCaptionMode: (captionMode) => set({ captionMode }),
 }));
 
-type TabKey = 'script' | 'assets' | 'music' | 'sfx' | 'voice' | 'captions' | 'ai' | 'follow';
+type TabKey = 'script' | 'assets' | 'music' | 'sfx' | 'voice' | 'captions' | 'ai' | 'follow' | 'effects';
 
 const TABS: { key: TabKey; icon: React.ElementType; label: string }[] = [
     { key: 'script', icon: FileText, label: 'Script' },
@@ -161,6 +97,7 @@ const TABS: { key: TabKey; icon: React.ElementType; label: string }[] = [
     { key: 'sfx', icon: Zap, label: 'SFX' },
     { key: 'voice', icon: Mic2, label: 'Voice' },
     { key: 'captions', icon: Type, label: 'Captions' },
+    { key: 'effects', icon: Film, label: 'Effects' },
     { key: 'ai', icon: Wand2, label: 'AI' },
     { key: 'follow', icon: Users, label: 'Follow' },
 ];
@@ -172,15 +109,15 @@ function ScriptPanel() {
 
     // Use project slides if available, otherwise fall back to mock
     if (project?.slides?.length) {
-        let cursor = 0;
-        const slides = project.slides.map((slide) => {
-            const mins = Math.floor(cursor / 60);
-            const secs = Math.floor(cursor % 60);
+        const slides = project.slides.reduce((acc, slide) => {
+            const mins = Math.floor(acc.cursor / 60);
+            const secs = Math.floor(acc.cursor % 60);
             const timeLabel = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
             const entry = { id: slide.id, time: timeLabel, title: slide.title, text: slide.narration, imagePrompt: slide.imagePrompt, assetUrl: slide.assetUrl };
-            cursor += slide.duration || 6;
-            return entry;
-        });
+            acc.items.push(entry);
+            acc.cursor += slide.duration || 6;
+            return acc;
+        }, { items: [] as Array<{ id: string; time: string; title: string; text: string; imagePrompt?: string; assetUrl?: string | null }>, cursor: 0 }).items;
 
         return (
             <div className="p-3 space-y-2">
@@ -233,7 +170,33 @@ function AssetsPanel() {
     const [generating, setGenerating] = useState<{ id: string; type: 'image' | 'video' } | null>(null);
     const [imageStyle, setImageStyle] = useState('Cinematic');
 
+    // Pixabay state
+    const [assets, setAssets] = useState<any[]>([]);
+    const [searchingAssets, setSearchingAssets] = useState(false);
+    const [assetFilter, setAssetFilter] = useState<'all' | 'image' | 'video'>('all');
+
     const IMAGE_STYLES = ['Cinematic', '3D Render', 'Pixel Art', 'Anime', 'Digital Illustration', 'Photorealistic', 'Watercolor', 'Cyberpunk'];
+
+    const performSearch = async (q: string) => {
+        if (!q.trim()) return;
+        setSearchingAssets(true);
+        try {
+            const res = await fetch(`/api/search/assets?q=${encodeURIComponent(q)}`);
+            if (res.ok) {
+                const data = await res.json();
+                setAssets(data.results || []);
+            }
+        } catch (e) {
+            console.error('Failed to search assets', e);
+        } finally {
+            setSearchingAssets(false);
+        }
+    };
+
+    useEffect(() => {
+        performSearch('business presentation');
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     const activeSlide = useMemo(() => {
         if (!project?.slides) return null;
@@ -246,10 +209,18 @@ function AssetsPanel() {
             cursor += slideDur;
         }
         return project.slides[project.slides.length - 1];
-    }, [project?.slides, playheadPosition]);
+    }, [project, playheadPosition]);
+
+    const addAssetToSlide = (asset: any) => {
+        if (!activeSlide) return;
+        updateSlide(activeSlide.id, {
+            assetUrl: asset.url,
+            assetType: asset.type
+        });
+    };
 
     const handleGenerate = async (slideId: string, type: 'image' | 'video', prompt: string) => {
-        if (!prompt.trim()) return;
+        if (!prompt?.trim()) return;
         setGenerating({ id: slideId, type });
         try {
             const endpoint = type === 'image' ? '/api/generate-image' : '/api/generate-video';
@@ -275,11 +246,11 @@ function AssetsPanel() {
     };
 
     return (
-        <div className="p-3 space-y-4">
+        <div className="p-3 space-y-4 flex flex-col h-full">
 
             {/* Active Scene Generation */}
             {activeSlide && (
-                <div className="bg-white border border-slate-200 rounded-xl overflow-hidden hover:border-violet-300 transition-colors shadow-sm">
+                <div className="bg-white border border-slate-200 rounded-xl overflow-hidden hover:border-violet-300 transition-colors shadow-sm flex-shrink-0">
                     <div className="p-2.5 bg-violet-50/50 border-b border-slate-100 flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
                             <Wand2 className="w-3.5 h-3.5 text-violet-500" />
@@ -323,7 +294,7 @@ function AssetsPanel() {
 
                         <div className="grid grid-cols-2 gap-2 pt-1">
                             <button
-                                onClick={() => handleGenerate(activeSlide.id, 'image', activeSlide.imagePrompt)}
+                                onClick={() => handleGenerate(activeSlide.id, 'image', activeSlide.imagePrompt || '')}
                                 disabled={generating !== null || !activeSlide.imagePrompt?.trim()}
                                 className="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 border-violet-200 disabled:opacity-50 transition-colors shadow-sm"
                             >
@@ -331,7 +302,7 @@ function AssetsPanel() {
                                 <span className="text-[10px] font-medium text-slate-700">Gen Image</span>
                             </button>
                             <button
-                                onClick={() => handleGenerate(activeSlide.id, 'video', activeSlide.videoPrompt)}
+                                onClick={() => handleGenerate(activeSlide.id, 'video', activeSlide.videoPrompt || '')}
                                 disabled={generating !== null || !activeSlide.videoPrompt?.trim()}
                                 className="flex items-center justify-center gap-1.5 py-2 rounded-lg border border-transparent disabled:opacity-50 transition-colors shadow-md"
                                 style={{ backgroundColor: primaryColor, color: 'white' }}
@@ -344,25 +315,54 @@ function AssetsPanel() {
                 </div>
             )}
 
-            <div className="relative">
+            <div className="relative flex-shrink-0">
                 <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-400" />
-                <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Semantic search stock library..." className="w-full bg-white border border-slate-200 rounded-lg pl-7 pr-3 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-300 shadow-sm" />
+                <input
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    onKeyDown={e => e.key === 'Enter' && performSearch(search)}
+                    placeholder="Search Pixabay..."
+                    className="w-full bg-white border border-slate-200 rounded-lg pl-7 pr-3 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-300 shadow-sm"
+                />
             </div>
 
-            <motion.div onDragEnter={() => setIsDragging(true)} onDragLeave={() => setIsDragging(false)} onDrop={() => setIsDragging(false)} animate={{ borderColor: isDragging ? primaryColor : '#e2e8f0' }} className="border-2 border-dashed rounded-xl p-4 text-center transition-colors bg-slate-50">
+            {/* Filter pills */}
+            <div className="flex gap-1 flex-shrink-0">
+                <button onClick={() => setAssetFilter('all')} className="px-2 py-0.5 rounded-full text-[10px] border font-medium transition-colors" style={assetFilter === 'all' ? { backgroundColor: `${primaryColor}20`, borderColor: primaryColor, color: primaryColor } : { backgroundColor: '#f8fafc', borderColor: '#e2e8f0', color: '#94a3b8' }}>All</button>
+                <button onClick={() => setAssetFilter('image')} className="px-2 py-0.5 rounded-full text-[10px] border font-medium transition-colors" style={assetFilter === 'image' ? { backgroundColor: `${primaryColor}20`, borderColor: primaryColor, color: primaryColor } : { backgroundColor: '#f8fafc', borderColor: '#e2e8f0', color: '#94a3b8' }}>Images</button>
+                <button onClick={() => setAssetFilter('video')} className="px-2 py-0.5 rounded-full text-[10px] border font-medium transition-colors" style={assetFilter === 'video' ? { backgroundColor: `${primaryColor}20`, borderColor: primaryColor, color: primaryColor } : { backgroundColor: '#f8fafc', borderColor: '#e2e8f0', color: '#94a3b8' }}>Videos</button>
+            </div>
+
+            <motion.div onDragEnter={() => setIsDragging(true)} onDragLeave={() => setIsDragging(false)} onDrop={() => setIsDragging(false)} animate={{ borderColor: isDragging ? primaryColor : '#e2e8f0' }} className="border-2 border-dashed rounded-xl p-4 text-center transition-colors bg-slate-50 flex-shrink-0">
                 <Upload className="w-5 h-5 text-slate-400 mx-auto mb-1.5" />
                 <p className="text-[11px] text-slate-500">Drop files here</p>
-                <p className="text-[10px] text-slate-400 mt-0.5">MP4, PNG, MP3</p>
+                <p className="text-[10px] text-slate-400 mt-0.5">MP4, PNG, JPG</p>
             </motion.div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 flex-1 overflow-y-auto pb-6 scrollbar-hide min-h-0">
                 <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Stock Library</p>
-                {MOCK_ASSETS.filter((a) => a.name.toLowerCase().includes(search.toLowerCase())).map((asset) => (
-                    <motion.div key={asset.id} whileHover={{ x: 2 }} className="flex items-center justify-between p-2 bg-white rounded-lg border border-slate-200 hover:border-slate-300 hover:shadow-sm cursor-pointer transition-all">
-                        <div><p className="text-[11px] text-slate-700 font-medium truncate max-w-[120px]">{asset.name}</p><p className="text-[10px] text-slate-400 capitalize">{asset.type}</p></div>
-                        <div className="text-right"><p className="text-[10px] font-semibold" style={{ color: asset.match > 90 ? '#10b981' : asset.match > 75 ? '#f59e0b' : '#f87171' }}>{asset.match}%</p><p className="text-[9px] text-slate-400">match</p></div>
-                    </motion.div>
-                ))}
+                {searchingAssets ? (
+                    <div className="flex justify-center py-4"><div className="w-4 h-4 border-2 border-slate-200 border-t-violet-500 rounded-full animate-spin" /></div>
+                ) : assets.length === 0 ? (
+                    <p className="text-[10px] text-slate-400 text-center py-4">No assets found</p>
+                ) : (
+                    assets.filter(a => assetFilter === 'all' || a.type === assetFilter).map((asset) => (
+                        <motion.div key={asset.id} whileHover={{ x: 2 }} onClick={() => addAssetToSlide(asset)} className="flex items-center gap-2 p-2 bg-white rounded-lg border border-slate-200 hover:border-slate-300 hover:shadow-sm cursor-pointer transition-all group">
+                            <div className="w-10 h-10 rounded bg-slate-100 flex-shrink-0 overflow-hidden relative border border-slate-200">
+                                {asset.type === 'video' && <div className="absolute inset-0 bg-black/20 flex items-center justify-center z-10"><Film className="w-3 h-3 text-white" /></div>}
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={asset.thumbnail} alt={asset.tags} className="w-full h-full object-cover" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                                <p className="text-[11px] text-slate-700 font-medium truncate capitalize" title={asset.tags}>{asset.tags.split(',')[0]} {asset.type}</p>
+                                <p className="text-[9px] text-slate-400 capitalize truncate">{asset.type} • {asset.user}</p>
+                            </div>
+                            <button className="opacity-0 group-hover:opacity-100 p-1 text-slate-400 hover:text-violet-600 transition-opacity flex-shrink-0 bg-violet-50 rounded">
+                                <Plus className="w-3.5 h-3.5" />
+                            </button>
+                        </motion.div>
+                    ))
+                )}
             </div>
         </div>
     );
@@ -370,18 +370,53 @@ function AssetsPanel() {
 
 function MusicPanel() {
     const { primaryColor } = useBrandKitStore();
+    const { project, updateSlide, playheadPosition } = useProjectStore();
     const [playing, setPlaying] = useState<string | null>(null);
     const [loading, setLoading] = useState<string | null>(null);
     const [search, setSearch] = useState('');
-    const [filter, setFilter] = useState('All');
-    const audioRef = useRef<HTMLAudioElement | null>(null);
-    const moods = ['All', 'Energetic', 'Calm', 'Inspiring', 'Professional', 'Relaxed'];
-    const filtered = MUSIC_TRACKS.filter(t =>
-        (filter === 'All' || t.mood === filter) &&
-        (t.title.toLowerCase().includes(search.toLowerCase()) || t.artist.toLowerCase().includes(search.toLowerCase()))
-    );
+    const [tracks, setTracks] = useState<any[]>([]);
 
-    const togglePlay = (track: typeof MUSIC_TRACKS[0]) => {
+    const audioRef = useRef<HTMLAudioElement | null>(null);
+
+    const activeSlide = useMemo(() => {
+        if (!project?.slides) return null;
+        let cursor = 0;
+        for (const sl of project.slides) {
+            const slideDur = sl.duration || 6;
+            if (playheadPosition >= cursor && playheadPosition < cursor + slideDur) {
+                return sl;
+            }
+            cursor += slideDur;
+        }
+        return project.slides[project.slides.length - 1];
+    }, [project, playheadPosition]);
+
+    const performSearch = async (q: string) => {
+        if (!q.trim()) return;
+        setSearching(true);
+        try {
+            const res = await fetch(`/api/search/audio?q=${encodeURIComponent(q)}`);
+            if (res.ok) {
+                const data = await res.json();
+                setTracks(data.results || []);
+            }
+        } catch (e) {
+            console.error('Failed to search freesound', e);
+        } finally {
+            setSearching(false);
+        }
+    };
+
+    // Auto-search on mount if empty
+    useEffect(() => {
+        performSearch('ambient loop background');
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    const togglePlay = (track: any) => {
+        const previewUrl = track.previews?.['preview-hq-mp3'] || track.previews?.['preview-hq-ogg'];
+        if (!previewUrl) return;
+
         if (playing === track.id) {
             audioRef.current?.pause();
             audioRef.current = null;
@@ -391,7 +426,7 @@ function MusicPanel() {
             audioRef.current = null;
             setLoading(track.id);
             setPlaying(null);
-            const audio = new Audio(track.url);
+            const audio = new Audio(previewUrl);
             audio.volume = 0.6;
             audio.addEventListener('canplay', () => {
                 setLoading(null);
@@ -399,7 +434,7 @@ function MusicPanel() {
             });
             audio.addEventListener('ended', () => setPlaying(null));
             audio.addEventListener('error', () => {
-                console.warn('[MusicPanel] Failed to load audio:', track.url);
+                console.warn('[MusicPanel] Failed to load audio:', previewUrl);
                 setLoading(null);
                 setPlaying(null);
             });
@@ -411,62 +446,81 @@ function MusicPanel() {
         }
     };
 
+    const addTrackToSlide = (track: any) => {
+        if (!activeSlide) return;
+        const previewUrl = track.previews?.['preview-hq-mp3'] || track.previews?.['preview-hq-ogg'];
+        if (previewUrl) {
+            updateSlide(activeSlide.id, {
+                assetUrl: previewUrl,
+                assetType: 'music'
+            });
+        }
+    };
+
     // Cleanup on unmount
     useEffect(() => {
         return () => { audioRef.current?.pause(); };
     }, []);
 
     return (
-        <div className="p-3 space-y-3">
-            <div className="relative">
-                <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-400" />
-                <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search tracks..." className="w-full bg-white border border-slate-200 rounded-lg pl-7 pr-3 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-300 shadow-sm" />
+        <div className="p-3 space-y-3 flex flex-col h-full">
+            <div className="relative flex-shrink-0 flex gap-2">
+                <div className="relative flex-1">
+                    <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-400" />
+                    <input
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        onKeyDown={e => e.key === 'Enter' && performSearch(search)}
+                        placeholder="Search Freesound..."
+                        className="w-full bg-white border border-slate-200 rounded-lg pl-7 pr-3 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-300 shadow-sm"
+                    />
+                </div>
+                <button
+                    onClick={() => performSearch(search)}
+                    className="bg-violet-600 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold hover:bg-violet-700 transition"
+                >
+                    Search
+                </button>
             </div>
-            {/* Mood filter pills */}
-            <div className="flex gap-1 flex-wrap">
-                {moods.map(m => (
-                    <button key={m} onClick={() => setFilter(m)} className="px-2 py-0.5 rounded-full text-[10px] border transition-colors font-medium" style={filter === m ? { backgroundColor: `${primaryColor}20`, borderColor: primaryColor, color: primaryColor } : { backgroundColor: '#f8fafc', borderColor: '#e2e8f0', color: '#94a3b8' }}>{m}</button>
-                ))}
-            </div>
+
             {/* Track list */}
-            <div className="space-y-1.5">
-                {filtered.map((track) => {
-                    const isPlaying = playing === track.id;
-                    const isLoading = loading === track.id;
-                    return (
-                        <motion.div key={track.id} whileHover={{ x: 2 }} className="p-2 bg-white border border-slate-200 hover:border-slate-300 hover:shadow-sm rounded-xl cursor-pointer transition-all group">
-                            <div className="flex items-center gap-2">
-                                <button onClick={() => togglePlay(track)} className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-colors" style={{ backgroundColor: isPlaying ? primaryColor : '#f1f5f9' }}>
-                                    {isLoading
-                                        ? <div className="w-3 h-3 border border-slate-400 border-t-violet-500 rounded-full animate-spin" />
-                                        : isPlaying ? <Pause className="w-3 h-3 text-white" /> : <Play className="w-3 h-3 text-slate-500 translate-x-0.5" />
-                                    }
-                                </button>
-                                <div className="flex-1 min-w-0">
-                                    <p className="text-[11px] text-slate-700 font-semibold truncate">{track.title}</p>
-                                    <p className="text-[10px] text-slate-400 truncate">{track.artist}</p>
+            <div className="space-y-1.5 flex-1 overflow-y-auto min-h-0 pr-1 pb-20 scrollbar-hide">
+                {searching ? (
+                    <div className="flex justify-center p-4"><div className="w-4 h-4 border-2 border-slate-200 border-t-violet-500 rounded-full animate-spin" /></div>
+                ) : tracks.length === 0 ? (
+                    <p className="text-center text-[10px] text-slate-400 py-4">No tracks found. You may need to add a FREESOUND_API_KEY.</p>
+                ) : (
+                    tracks.map((track) => {
+                        const isPlaying = playing === track.id;
+                        const isLoading = loading === track.id;
+                        return (
+                            <motion.div key={track.id} whileHover={{ x: 2 }} className="p-2 bg-white border border-slate-200 hover:border-slate-300 hover:shadow-sm rounded-xl cursor-pointer transition-all group">
+                                <div className="flex items-center gap-2">
+                                    <button onClick={() => togglePlay(track)} className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-colors" style={{ backgroundColor: isPlaying ? primaryColor : '#f1f5f9' }}>
+                                        {isLoading
+                                            ? <div className="w-3 h-3 border border-slate-400 border-t-violet-500 rounded-full animate-spin" />
+                                            : isPlaying ? <Pause className="w-3 h-3 text-white" /> : <Play className="w-3 h-3 text-slate-500 translate-x-0.5" />
+                                        }
+                                    </button>
+                                    <div className="flex-1 min-w-0">
+                                        <p className="text-[11px] text-slate-700 font-semibold truncate" title={track.name}>{track.name}</p>
+                                        <p className="text-[10px] text-slate-400 truncate">@{track.username}</p>
+                                    </div>
+                                    <button onClick={() => addTrackToSlide(track)} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 bg-violet-50 hover:bg-violet-100 rounded text-violet-600">
+                                        <Plus className="w-3.5 h-3.5" />
+                                    </button>
                                 </div>
-                                <button className="opacity-0 group-hover:opacity-100 transition-opacity">
-                                    <Plus className="w-3.5 h-3.5 text-slate-400 hover:text-blue-500" />
-                                </button>
-                            </div>
-                            {isPlaying && (
-                                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-2 flex items-end gap-px h-4 px-1">
-                                    {Array.from({ length: 32 }, (_, i) => (
-                                        <motion.div key={i} animate={{ height: `${30 + Math.random() * 70}%` }} transition={{ duration: 0.3, repeat: Infinity, repeatType: 'reverse', delay: i * 0.04 }} className="flex-1 rounded-full" style={{ backgroundColor: primaryColor }} />
-                                    ))}
-                                </motion.div>
-                            )}
-                            <div className="flex items-center gap-2 mt-1.5 px-0.5">
-                                <span className="text-[9px] text-slate-400 font-mono">{track.duration}</span>
-                                <span className="text-[9px] text-slate-300">•</span>
-                                <span className="text-[9px] text-slate-400">{track.bpm} BPM</span>
-                                <span className="text-[9px] text-slate-300">•</span>
-                                <span className="text-[9px]" style={{ color: primaryColor }}>{track.genre}</span>
-                            </div>
-                        </motion.div>
-                    );
-                })}
+                                {isPlaying && (
+                                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-2 flex items-end gap-px h-4 px-1">
+                                        {Array.from({ length: 24 }).map((_, i) => (
+                                            <motion.div key={i} animate={{ height: [2, Math.random() * 14 + 2, 2] }} transition={{ duration: 0.6 + i * 0.05, repeat: Infinity, ease: 'easeInOut' }} className="flex-1 rounded-full" style={{ background: primaryColor, minWidth: 1 }} />
+                                        ))}
+                                    </motion.div>
+                                )}
+                            </motion.div>
+                        );
+                    })
+                )}
             </div>
         </div>
     );
@@ -474,38 +528,70 @@ function MusicPanel() {
 
 function SfxPanel() {
     const { primaryColor } = useBrandKitStore();
+    const [prompt, setPrompt] = useState('');
+    const [duration, setDuration] = useState<number | ''>('');
+    const [generating, setGenerating] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const [apiKey, setApiKey] = useState('');
+    const [generatedSfx, setGeneratedSfx] = useState<{ id: string; url: string; prompt: string; duration?: number }[]>([]);
     const [playing, setPlaying] = useState<string | null>(null);
-    const [loading, setLoading] = useState<string | null>(null);
     const audioRef = useRef<HTMLAudioElement | null>(null);
 
-    const toggleSfx = (sfx: { id: string; url: string }) => {
+    const generateSfx = async () => {
+        if (!prompt.trim()) { setError('Enter a prompt first'); return; }
+        setError(null);
+        setGenerating(true);
+        try {
+            const res = await fetch('/api/generate-sfx', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    text: prompt,
+                    duration: duration ? Number(duration) : undefined,
+                    apiKey
+                })
+            });
+            if (!res.ok) {
+                const j = await res.json();
+                throw new Error(j.error || 'Failed to generate SFX');
+            }
+            const blob = await res.blob();
+            const blobUrl = URL.createObjectURL(blob);
+            setGeneratedSfx(prev => [{
+                id: Math.random().toString(36).slice(2),
+                url: blobUrl,
+                prompt,
+                duration: duration ? Number(duration) : undefined
+            }, ...prev]);
+            setPrompt('');
+        } catch (err: unknown) {
+            setError(err instanceof Error ? err.message : String(err));
+        } finally {
+            setGenerating(false);
+        }
+    };
+
+    const togglePlay = (sfx: typeof generatedSfx[0]) => {
         if (playing === sfx.id) {
             audioRef.current?.pause();
             audioRef.current = null;
             setPlaying(null);
         } else {
             audioRef.current?.pause();
-            audioRef.current = null;
-            setLoading(sfx.id);
-            setPlaying(null);
-            const audio = new Audio(sfx.url);
-            audio.volume = 0.75;
-            audio.addEventListener('canplay', () => {
-                setLoading(null);
-                setPlaying(sfx.id);
-            });
-            audio.addEventListener('ended', () => setPlaying(null));
-            audio.addEventListener('error', () => {
-                console.warn('[SfxPanel] Failed to load audio:', sfx.url);
-                setLoading(null);
-                setPlaying(null);
-            });
-            audio.play().catch((e) => {
-                console.warn('[SfxPanel] play() rejected:', e);
-                setLoading(null);
-            });
-            audioRef.current = audio;
+            const a = new Audio(sfx.url);
+            a.volume = 0.8;
+            a.addEventListener('ended', () => setPlaying(null));
+            a.play();
+            audioRef.current = a;
+            setPlaying(sfx.id);
         }
+    };
+
+    const downloadSfx = (sfx: typeof generatedSfx[0]) => {
+        const a = document.createElement('a');
+        a.href = sfx.url;
+        a.download = `sfx-${sfx.prompt.substring(0, 20).replace(/\s+/g, '-')}.mp3`;
+        a.click();
     };
 
     useEffect(() => {
@@ -514,43 +600,76 @@ function SfxPanel() {
 
     return (
         <div className="p-3 space-y-4">
-            {SFX_CATEGORIES.map((cat) => (
-                <div key={cat.category}>
-                    <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold mb-1.5">{cat.category}</p>
-                    <div className="space-y-1">
-                        {cat.items.map((sfx) => {
+            <div className="space-y-2">
+                <div className="flex items-center gap-2 p-2 bg-slate-50 rounded-xl border border-slate-200 shadow-sm">
+                    <div className="w-6 h-6 rounded-lg flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #7c3aed, #2563eb)' }}>
+                        <Zap className="w-3.5 h-3.5 text-white" />
+                    </div>
+                    <div>
+                        <p className="text-[11px] font-bold text-slate-700">ElevenLabs SFX</p>
+                        <p className="text-[9px] text-slate-400">AI Sound Effect Generation</p>
+                    </div>
+                </div>
+
+                <div className="space-y-2">
+                    <input
+                        type="password"
+                        placeholder="ElevenLabs API Key (optional if set on server)"
+                        className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-violet-300 shadow-sm"
+                        value={apiKey}
+                        onChange={e => setApiKey(e.target.value)}
+                    />
+                    <textarea
+                        value={prompt}
+                        onChange={e => setPrompt(e.target.value)}
+                        placeholder="Describe a sound (e.g. 'cinematic heavy bass impact')"
+                        className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs focus:outline-none focus:border-violet-300 min-h-[60px] resize-none shadow-sm"
+                    />
+                    <div className="flex gap-2">
+                        <input
+                            type="number"
+                            placeholder="Duration (s) optional"
+                            className="flex-1 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-violet-300 shadow-sm"
+                            value={duration}
+                            onChange={e => setDuration(e.target.value === '' ? '' : Number(e.target.value))}
+                            min={0.5} max={22} step={0.5}
+                        />
+                        <button
+                            onClick={generateSfx}
+                            disabled={generating || !prompt.trim()}
+                            className="bg-violet-600 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold hover:bg-violet-700 transition disabled:opacity-50 flex items-center gap-1.5 shadow-sm"
+                        >
+                            {generating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Wand2 className="w-3.5 h-3.5" />}
+                            Generate
+                        </button>
+                    </div>
+                </div>
+                {error && <p className="text-[10px] text-red-500 bg-red-50 p-2 rounded-lg border border-red-100">{error}</p>}
+            </div>
+
+            {generatedSfx.length > 0 && (
+                <div>
+                    <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold mb-2">Generated SFX</p>
+                    <div className="space-y-2">
+                        {generatedSfx.map((sfx) => {
                             const isPlaying = playing === sfx.id;
-                            const isLoading = loading === sfx.id;
                             return (
-                                <motion.div key={sfx.id} whileHover={{ x: 2 }} className="flex items-center gap-2 p-2 bg-white border border-slate-200 hover:border-slate-300 hover:shadow-sm rounded-lg cursor-pointer transition-all group">
-                                    <button onClick={() => toggleSfx(sfx)} className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 transition-colors" style={{ backgroundColor: isPlaying ? primaryColor : '#f1f5f9' }}>
-                                        {isLoading
-                                            ? <div className="w-2.5 h-2.5 border border-slate-400 border-t-violet-500 rounded-full animate-spin" />
-                                            : isPlaying ? <Pause className="w-2.5 h-2.5 text-white" /> : <Play className="w-2.5 h-2.5 text-slate-500 translate-x-px" />
-                                        }
+                                <motion.div key={sfx.id} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2 p-2 bg-white border border-slate-200 hover:shadow-sm rounded-xl">
+                                    <button onClick={() => togglePlay(sfx)} className="w-7 h-7 rounded-full flex flex-shrink-0 items-center justify-center transition" style={{ backgroundColor: isPlaying ? primaryColor : '#f1f5f9' }}>
+                                        {isPlaying ? <Pause className="w-3 h-3 text-white" /> : <Play className="w-3 h-3 text-slate-600 translate-x-0.5" />}
                                     </button>
                                     <div className="flex-1 min-w-0">
-                                        <p className="text-[11px] text-slate-700">{sfx.name}</p>
+                                        <p className="text-[10px] text-slate-700 truncate font-medium">{sfx.prompt}</p>
                                     </div>
-                                    <div className="flex items-center gap-2">
-                                        {isPlaying && (
-                                            <div className="flex items-end gap-px h-3">
-                                                {[0, 1, 2, 3, 4].map(i => (
-                                                    <motion.div key={i} animate={{ height: ['30%', '100%', '30%'] }} transition={{ duration: 0.4, repeat: Infinity, delay: i * 0.08 }} className="w-0.5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                                                ))}
-                                            </div>
-                                        )}
-                                        <span className="text-[9px] font-mono text-slate-400">{sfx.duration}</span>
-                                        <button className="opacity-0 group-hover:opacity-100 transition-opacity">
-                                            <Plus className="w-3 h-3 text-slate-400 hover:text-blue-500" />
-                                        </button>
-                                    </div>
+                                    <button onClick={() => downloadSfx(sfx)} className="p-1 text-slate-400 hover:text-blue-500 transition" title="Download SFX">
+                                        <Download className="w-3.5 h-3.5" />
+                                    </button>
                                 </motion.div>
                             );
                         })}
                     </div>
                 </div>
-            ))}
+            )}
         </div>
     );
 }
@@ -756,6 +875,78 @@ function FollowPanel() {
     );
 }
 
+function EffectsPanel() {
+    const { primaryColor } = useBrandKitStore();
+    const { project, updateSlide } = useProjectStore();
+    const { playheadPosition } = useEditorStore();
+
+    const activeSlide = useMemo(() => {
+        if (!project?.slides) return null;
+        let cursor = 0;
+        for (const sl of project.slides) {
+            const slideDur = sl.duration || 6;
+            if (playheadPosition >= cursor && playheadPosition < cursor + slideDur) {
+                return sl;
+            }
+            cursor += slideDur;
+        }
+        return project.slides[project.slides.length - 1];
+    }, [project, playheadPosition]);
+
+    const EFFECTS = [
+        { id: 'none', label: 'None', desc: 'No filter applied' },
+        { id: 'cinematic', label: 'Cinematic', desc: 'High contrast, filmic look' },
+        { id: 'vhs', label: 'VHS Retro', desc: 'Old video tape effect' },
+        { id: 'glitch', label: 'Glitch', desc: 'Digital distortion style' },
+        { id: 'grayscale', label: 'Grayscale', desc: 'Classic black & white' },
+        { id: 'blur', label: 'Soft Blur', desc: 'Dreamy soft focus effect' },
+    ];
+
+    if (!activeSlide) return <div className="p-4 text-xs text-slate-500">No active slide</div>;
+
+    return (
+        <div className="p-3 space-y-4">
+            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                <div className="p-2.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                    <p className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide">Visual Effects</p>
+                    <span className="text-[10px] bg-white px-1.5 py-0.5 rounded text-slate-600 border border-slate-200 font-medium max-w-[120px] truncate">
+                        {activeSlide.title}
+                    </span>
+                </div>
+                <div className="p-2">
+                    <div className="grid grid-cols-2 gap-2">
+                        {EFFECTS.map((fx) => {
+                            const isActive = activeSlide.vfx === fx.id || (!activeSlide.vfx && fx.id === 'none');
+                            return (
+                                <button
+                                    key={fx.id}
+                                    onClick={() => updateSlide(activeSlide.id, { vfx: fx.id === 'none' ? undefined : fx.id })}
+                                    className="p-2 text-left rounded-lg border transition-all hover:bg-slate-50"
+                                    style={isActive ? { borderColor: primaryColor, backgroundColor: `${primaryColor}10` } : { borderColor: '#e2e8f0', backgroundColor: '#fff' }}
+                                >
+                                    <p className="text-[11px] font-medium" style={isActive ? { color: primaryColor } : { color: '#334155' }}>
+                                        {fx.label}
+                                    </p>
+                                    <p className="text-[9px] text-slate-400 mt-0.5" style={isActive ? { color: primaryColor, opacity: 0.8 } : {}}>
+                                        {fx.desc}
+                                    </p>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </div>
+            </div>
+
+            <div className="bg-slate-50 rounded-lg p-3 border border-slate-200">
+                <p className="text-[10px] text-slate-500 mb-2 font-medium">Effect Preview Note</p>
+                <p className="text-[10px] text-slate-400 leading-relaxed">
+                    Selecting a visual effect updates the current slide. The Remotion canvas preview on the right will instantly reflect these changes.
+                </p>
+            </div>
+        </div>
+    );
+}
+
 // ─── Main component ──────────────────────────────────────────────────────────
 export default function LeftSidebar() {
     const [activeTab, setActiveTab] = useState<TabKey>('script');
@@ -768,14 +959,15 @@ export default function LeftSidebar() {
         sfx: <SfxPanel />,
         voice: <VoicePanel />,
         captions: <CaptionsPanel />,
+        effects: <EffectsPanel />,
         ai: <AiGenerationPanel />,
         follow: <FollowPanel />,
     };
 
     return (
-        <div className="flex h-full border-r flex-shrink-0" style={{ background: '#0f1117', borderColor: '#1e2235' }}>
+        <div className="flex h-full border border-slate-200 flex-shrink-0 bg-white rounded-xl overflow-hidden shadow-sm">
             {/* Icon nav rail */}
-            <div className="flex flex-col items-center py-2 px-1 gap-0.5 border-r w-14" style={{ background: '#1a1d27', borderColor: '#252836' }}>
+            <div className="flex flex-col items-center py-2 px-1 gap-0.5 border-r border-slate-200 w-14 bg-slate-50/50">
                 {TABS.map(({ key, icon: Icon, label }) => {
                     const isActive = activeTab === key;
                     return (
@@ -783,7 +975,7 @@ export default function LeftSidebar() {
                             key={key}
                             onClick={() => setActiveTab(key)}
                             whileTap={{ scale: 0.95 }}
-                            className="flex flex-col items-center gap-0.5 py-2 px-1 w-full rounded-lg transition-colors relative"
+                            className={`flex flex-col items-center gap-0.5 py-2 px-1 w-full rounded-lg transition-colors relative ${!isActive ? 'hover:bg-slate-100' : ''}`}
                             style={isActive ? { backgroundColor: `${primaryColor}18` } : {}}
                         >
                             {isActive && (
@@ -793,17 +985,17 @@ export default function LeftSidebar() {
                                     style={{ backgroundColor: primaryColor }}
                                 />
                             )}
-                            <Icon className="w-4 h-4" style={{ color: isActive ? primaryColor : '#5a6178' }} />
-                            <span className="text-[9px] font-medium" style={{ color: isActive ? primaryColor : '#5a6178' }}>{label}</span>
+                            <Icon className="w-4 h-4" style={{ color: isActive ? primaryColor : '#64748b' }} />
+                            <span className="text-[9px] font-medium" style={{ color: isActive ? primaryColor : '#64748b' }}>{label}</span>
                         </motion.button>
                     );
                 })}
             </div>
 
             {/* Panel content */}
-            <div className="w-52 flex flex-col overflow-hidden" style={{ background: '#0f1117' }}>
-                <div className="px-3 py-2 border-b flex-shrink-0" style={{ borderColor: '#1e2235', background: '#1a1d27' }}>
-                    <p className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: '#5a6178' }}>
+            <div className="w-[260px] flex flex-col overflow-hidden bg-slate-50/50">
+                <div className="px-3 py-2 border-b border-slate-200 flex-shrink-0 bg-slate-100/50">
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-slate-600">
                         {TABS.find(t => t.key === activeTab)?.label}
                     </p>
                 </div>

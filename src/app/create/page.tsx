@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useAuth } from '@/contexts/AuthContext';
 import {
     Sparkles, ArrowRight, ArrowLeft, Upload, Image as ImageIcon,
     Film, Check, Loader2, RefreshCcw, Play, Edit3, ChevronRight, Wand2
@@ -48,7 +49,7 @@ function StepIndicator({ step }: { step: number }) {
 
 // ── Step 0: Processing ────────────────────────────────────────────────────────
 function ProcessingStep({ onDone, onError }: { onDone: () => void; onError: (e: string) => void }) {
-    const { rawInput, inputType, videoDuration, videoTone, videoCategory, setProject } = useProjectStore();
+    const { rawInput, inputType, videoDuration, videoTone, videoCategory, slideCount, assetType, videoProvider, setProject } = useProjectStore();
     const [status, setStatus] = useState('Sending to Gemini AI…');
     const called = useRef(false);
 
@@ -92,14 +93,14 @@ function ProcessingStep({ onDone, onError }: { onDone: () => void; onError: (e: 
                     res = await fetch('/api/generate-regional-news', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ input: finalInput, duration: videoDuration, tone: videoTone, country }),
+                        body: JSON.stringify({ input: finalInput, duration: videoDuration, tone: videoTone, country, slideCount }),
                     });
                 } else {
                     setStatus(`Building a ${durLabel} ${videoTone} ${catLabel}…`);
                     res = await fetch('/api/restructure-script', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ input: finalInput, type: inputType, duration: videoDuration, tone: videoTone, category: videoCategory }),
+                        body: JSON.stringify({ input: finalInput, type: inputType, duration: videoDuration, tone: videoTone, category: videoCategory, slideCount }),
                     });
                 }
                 const json = await res.json();
@@ -497,10 +498,82 @@ function AssetStep({ onNext, onBack }: { onNext: () => void; onBack: () => void 
 }
 
 // ── Step 3: Ready ─────────────────────────────────────────────────────────────
-function ReadyStep({ onOpenEditor, onBack }: { onOpenEditor: () => void; onBack: () => void }) {
+function ReadyStep({ onOpenEditor, onBack, userId }: { onOpenEditor: (projectId: string) => void; onBack: () => void; userId: string }) {
     const { project } = useProjectStore();
+    const [saving, setSaving] = useState(false);
     if (!project) return null;
     const doneCount = project.slides.filter((s) => s.assetType !== 'none').length;
+
+    const saveAndOpen = async () => {
+        if (!userId) {
+            // No user, just open in editor without saving
+            onOpenEditor('new');
+            return;
+        }
+        
+        setSaving(true);
+        try {
+            // Save project to database
+            const projectRes = await fetch('/api/projects', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    title: project.title,
+                    description: `${project.slides.length} slides`,
+                    category: project.style || 'explainer',
+                    user_id: userId,
+                    status: 'draft'
+                })
+            });
+            const projectData = await projectRes.json();
+            
+            if (!projectData.success) {
+                throw new Error(projectData.error || 'Failed to save project');
+            }
+            
+            const projectId = projectData.project.id;
+            
+            // Save settings
+            await fetch(`/api/projects/${projectId}/settings`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    duration: project.duration || 30,
+                    tone: project.tone || 'professional',
+                    slide_count: project.slides.length,
+                    asset_type: 'image',
+                    video_provider: 'pexels',
+                    voice_id: project.voiceoverStyle || 'professional',
+                    music_style: project.musicMood || 'neutral'
+                })
+            });
+            
+            // Save slides
+            const slidesData = project.slides.map((slide, index) => ({
+                slide_order: index,
+                script: slide.narration || slide.title || '',
+                image_url: slide.assetType === 'image' ? slide.assetUrl : null,
+                video_url: slide.assetType === 'video' ? slide.assetUrl : null,
+                duration: slide.duration || 6,
+                voice_url: slide.voiceUrl || null,
+                visual_description: slide.imagePrompt || slide.videoPrompt || ''
+            }));
+            
+            await fetch(`/api/projects/${projectId}/slides`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(slidesData)
+            });
+            
+            onOpenEditor(projectId);
+        } catch (error) {
+            console.error('Failed to save project:', error);
+            // Still open editor even if save fails
+            onOpenEditor('new');
+        } finally {
+            setSaving(false);
+        }
+    };
 
     return (
         <div className="flex flex-col items-center justify-center min-h-[60vh] gap-8 px-6">
@@ -523,11 +596,13 @@ function ReadyStep({ onOpenEditor, onBack }: { onOpenEditor: () => void; onBack:
                 <motion.button
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
-                    onClick={onOpenEditor}
-                    className="flex items-center gap-2 px-8 py-3 rounded-xl text-base font-bold text-white shadow-2xl"
+                    onClick={saveAndOpen}
+                    disabled={saving}
+                    className="flex items-center gap-2 px-8 py-3 rounded-xl text-base font-bold text-white shadow-2xl disabled:opacity-50"
                     style={{ background: 'linear-gradient(135deg, #7c3aed, #9333ea, #ec4899)' }}
                 >
-                    <Sparkles className="w-5 h-5" /> Open in Editor
+                    {saving ? <Loader2 className="w-5 h-5 animate-spin" /> : <Sparkles className="w-5 h-5" />}
+                    {saving ? 'Saving...' : 'Open in Editor'}
                 </motion.button>
             </div>
         </div>
@@ -537,6 +612,7 @@ function ReadyStep({ onOpenEditor, onBack }: { onOpenEditor: () => void; onBack:
 // ── Main create page ──────────────────────────────────────────────────────────
 export default function CreatePage() {
     const router = useRouter();
+    const { user } = useAuth();
     const { rawInput, step, setStep, error, setError, reset } = useProjectStore();
     const [localStep, setLocalStep] = useState(0); // 0=processing, 1=storyboard, 2=assets, 3=ready
 
@@ -548,6 +624,10 @@ export default function CreatePage() {
     const goBack = () => {
         if (localStep === 0) router.push('/');
         else setLocalStep(localStep - 1);
+    };
+    
+    const openEditor = (projectId: string) => {
+        router.push(`/editor/${projectId}`);
     };
 
     return (
@@ -608,8 +688,9 @@ export default function CreatePage() {
                     )}
                     {localStep === 3 && (
                         <ReadyStep
-                            onOpenEditor={() => router.push('/editor/demo-project')}
+                            onOpenEditor={openEditor}
                             onBack={() => setLocalStep(2)}
+                            userId={user?.id || ''}
                         />
                     )}
                 </motion.div>

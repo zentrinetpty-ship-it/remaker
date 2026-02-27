@@ -11,10 +11,11 @@ export interface Slide {
     onScreenText?: string;
     visualStyle: string;
     // Asset state
-    assetType: 'none' | 'generated' | 'uploaded';
+    assetType: 'none' | 'generated' | 'uploaded' | 'image' | 'video' | 'music' | 'sfx'; // broadened to support Pixabay types
     assetUrl: string | null;
     assetGenerating: boolean;
     voiceUrl?: string;
+    vfx?: string; // e.g. 'cinematic', 'vhs', 'glitch', 'grayscale', 'blur'
 }
 
 export interface ProjectData {
@@ -47,15 +48,23 @@ interface ProjectState {
     videoTone: string;
     videoCategory: VideoCategory;
     videoCountry: string | null;
+    slideCount: number;
+    assetType: 'image' | 'video';
+    videoProvider: 'pexels' | 'veo3';
     step: Step;
     project: ProjectData | null;
     error: string | null;
+    playheadPosition: number;
     setRawInput: (input: string) => void;
     setInputType: (type: 'script' | 'idea') => void;
     setVideoDuration: (d: number) => void;
     setVideoTone: (t: string) => void;
+    setPlayheadPosition: (p: number) => void;
     setVideoCategory: (c: VideoCategory) => void;
     setVideoCountry: (c: string | null) => void;
+    setSlideCount: (c: number) => void;
+    setAssetType: (t: 'image' | 'video') => void;
+    setVideoProvider: (p: 'pexels' | 'veo3') => void;
     setStep: (step: Step) => void;
     setProject: (p: ProjectData) => void;
     setError: (e: string | null) => void;
@@ -70,6 +79,9 @@ export const useProjectStore = create<ProjectState>((set) => ({
     videoTone: 'professional',
     videoCategory: 'explainer',
     videoCountry: null,
+    slideCount: 5,
+    assetType: 'image',
+    videoProvider: 'pexels',
     step: 'landing',
     project: null,
     error: null,
@@ -79,9 +91,14 @@ export const useProjectStore = create<ProjectState>((set) => ({
     setVideoTone: (videoTone) => set({ videoTone }),
     setVideoCategory: (videoCategory) => set({ videoCategory }),
     setVideoCountry: (videoCountry) => set({ videoCountry }),
+    setSlideCount: (slideCount) => set({ slideCount }),
+    setAssetType: (assetType) => set({ assetType }),
+    setVideoProvider: (videoProvider) => set({ videoProvider }),
     setStep: (step) => set({ step }),
     setProject: (project) => set({ project }),
     setError: (error) => set({ error }),
+    playheadPosition: 0,
+    setPlayheadPosition: (playheadPosition) => set({ playheadPosition }),
     updateSlide: (id, updates) =>
         set((state) => ({
             project: state.project
@@ -99,6 +116,9 @@ export const useProjectStore = create<ProjectState>((set) => ({
         videoTone: 'professional',
         videoCategory: 'explainer',
         videoCountry: null,
+        slideCount: 5,
+        assetType: 'image',
+        videoProvider: 'pexels',
         step: 'landing',
         project: null,
         error: null,

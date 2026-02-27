@@ -5,7 +5,7 @@ const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GENERATIVE_AI_API_KEY!);
 
 export async function POST(req: Request) {
   try {
-    const { input, duration, tone, country } = await req.json();
+    const { input, duration, tone, country, slideCount = 5 } = await req.json();
 
     // 1. Simulate the extraction of 5 trending topics and cross-referencing
     console.log(`Extracting trending topics for ${country || 'Global'}...`);
@@ -44,7 +44,7 @@ Write a highly engaging broadcast news script featuring these 5 stories.
 
 Tone: ${tone}
 Total video duration: exactly ${duration} seconds.
-Each story should be 1-2 slides.
+This broadcast segment MUST HAVE EXACTLY ${slideCount} SLIDES.
 For each slide, the imagePrompt must be a photorealistic journalistic photo.
 CRITICAL: The TOTAL narration across all slides MUST be exactly around ${targetWordCount} words to ensure the video is exactly ${duration} seconds long.
 Crucially, output ONLY valid JSON using the exact schema below. Do not wrap in markdown fences.
